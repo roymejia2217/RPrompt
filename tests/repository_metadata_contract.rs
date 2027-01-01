@@ -384,7 +384,7 @@ fn release_metadata_tracks_packaged_linux_x11_runtime_fix_as_fixed() {
 fn unreleased_linux_x11_runtime_fix_claim_matches_packaging_contract() {
     let deb = read_file("packaging/linux/build-deb.sh");
     let arch = read_file("packaging/arch/PKGBUILD");
-    let rpm = read_file("packaging/rpm/jame-prompt.spec");
+    let rpm = read_file("packaging/rpm/rprompt.spec");
     let appimage = read_file("packaging/appimage/build-appimage.sh");
 
     assert!(
@@ -458,7 +458,7 @@ fn unreleased_windows_msi_lifecycle_fix_claim_matches_installer_contract() {
         .expect("ApplicationFiles component must terminate");
     assert!(
         application_files.contains("Root=\"HKLM\"")
-            && application_files.contains("Key=\"Software\\JamePrompt\"")
+            && application_files.contains("Key=\"Software\\RPrompt\"")
             && application_files.contains("Name=\"installed\""),
         "per-machine application component must own the HKLM installation marker"
     );
@@ -476,7 +476,7 @@ fn unreleased_windows_msi_lifecycle_fix_claim_matches_installer_contract() {
         .expect("ApplicationShortcut component must terminate");
     assert!(
         shortcut.contains("Root=\"HKCU\"")
-            && shortcut.contains("Key=\"Software\\JamePrompt\"")
+            && shortcut.contains("Key=\"Software\\RPrompt\"")
             && shortcut.contains("Name=\"installed\"")
             && shortcut.contains("KeyPath=\"yes\""),
         "Start Menu shortcut component must preserve its HKCU registry KeyPath"
@@ -487,8 +487,8 @@ fn unreleased_windows_msi_lifecycle_fix_claim_matches_installer_contract() {
     );
 
     for required in [
-        "$MachineMarker = \"HKLM:\\SOFTWARE\\JamePrompt\"",
-        "$UserShortcutMarker = \"HKCU:\\SOFTWARE\\JamePrompt\"",
+        "$MachineMarker = \"HKLM:\\SOFTWARE\\RPrompt\"",
+        "$UserShortcutMarker = \"HKCU:\\SOFTWARE\\RPrompt\"",
         "MSI uninstall left machine registry marker behind",
         "MSI uninstall left user shortcut registry marker behind",
         "MSI uninstall left Start Menu shortcut behind",

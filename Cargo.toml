@@ -1,12 +1,12 @@
 [package]
-name = "jame-prompt"
+name = "rprompt"
 version = "1.2.0-beta.10"
 edition = "2021"
 rust-version = "1.88"
 authors = ["Roy Mejia"]
-description = "JamePrompt — Lightweight and minimal local prompt manager"
+description = "RPrompt — Lightweight and minimal local prompt manager"
 license = "MIT"
-repository = "https://github.com/roymejia2217/JamePrompt"
+repository = "https://github.com/roymejia2217/RPrompt"
 exclude = [
   "packaging/arch/pkg",
   "packaging/arch/src",

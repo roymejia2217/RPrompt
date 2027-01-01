@@ -51,7 +51,7 @@ fn rpm_ci_uses_exact_restore_only_cache_contract() {
         "RPM cache identity must bind the exact Fedora image digest"
     );
     assert!(
-        rpm.contains("hashFiles('Cargo.lock', 'Cargo.toml', 'packaging/rpm/jame-prompt.spec', 'scripts/build_rpm_fedora.sh')"),
+        rpm.contains("hashFiles('Cargo.lock', 'Cargo.toml', 'packaging/rpm/rprompt.spec', 'scripts/build_rpm_fedora.sh')"),
         "RPM cache key must bind dependency and builder contracts"
     );
     assert!(
@@ -63,14 +63,14 @@ fn rpm_ci_uses_exact_restore_only_cache_contract() {
 #[test]
 fn rpm_builder_uses_persistent_dedicated_cargo_target() {
     let builder = read_file("scripts/build_rpm_fedora.sh");
-    let spec = read_file("packaging/rpm/jame-prompt.spec");
+    let spec = read_file("packaging/rpm/rprompt.spec");
 
     assert!(
-        builder.contains(r#"if [[ -n "${JAME_PROMPT_RPM_CARGO_TARGET_DIR:-}" ]]; then"#),
+        builder.contains(r#"if [[ -n "${R_PROMPT_RPM_CARGO_TARGET_DIR:-}" ]]; then"#),
         "RPM builder must make persistent Cargo output an explicit opt-in"
     );
     assert!(
-        builder.contains("export CARGO_TARGET_DIR=\"$JAME_PROMPT_RPM_CARGO_TARGET_DIR\""),
+        builder.contains("export CARGO_TARGET_DIR=\"$R_PROMPT_RPM_CARGO_TARGET_DIR\""),
         "RPM builder must export the opt-in Cargo target directory to rpmbuild"
     );
     assert!(
@@ -86,7 +86,7 @@ fn rpm_cache_is_ci_only_and_release_remains_uncached() {
     let rpm = job_block(&ci, "test_rpm", Some("test"));
 
     assert!(
-        rpm.contains("-e JAME_PROMPT_RPM_CARGO_TARGET_DIR=/workspace/target/rpm-cargo"),
+        rpm.contains("-e R_PROMPT_RPM_CARGO_TARGET_DIR=/workspace/target/rpm-cargo"),
         "CI RPM container must explicitly opt into the persistent Cargo target"
     );
     assert!(
@@ -94,7 +94,7 @@ fn rpm_cache_is_ci_only_and_release_remains_uncached() {
         "Release workflow must not gain cache actions from the CI optimization"
     );
     assert!(
-        !release.contains("JAME_PROMPT_RPM_CARGO_TARGET_DIR"),
+        !release.contains("R_PROMPT_RPM_CARGO_TARGET_DIR"),
         "Release workflow must retain its existing uncached RPM builder behavior"
     );
 }

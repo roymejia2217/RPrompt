@@ -103,7 +103,7 @@ def apply_release_version(root: Path, version: ReleaseVersion) -> None:
     )
     replace_once(
         root / "Cargo.lock",
-        r'(?m)(^\[\[package\]\]\nname = "jame-prompt"\nversion = ")[^"]+(")',
+        r'(?m)(^\[\[package\]\]\nname = "rprompt"\nversion = ")[^"]+(")',
         rf'\g<1>{version.canonical}\2',
     )
     replace_once(
@@ -117,12 +117,12 @@ def apply_release_version(root: Path, version: ReleaseVersion) -> None:
         "pkgrel=1",
     )
     replace_once(
-        root / "packaging/rpm/jame-prompt.spec",
+        root / "packaging/rpm/rprompt.spec",
         r"(?m)^Version:\s+.*$",
         f"Version:        {version.rpm_version}",
     )
     replace_once(
-        root / "packaging/rpm/jame-prompt.spec",
+        root / "packaging/rpm/rprompt.spec",
         r"(?m)^Release:\s+.*$",
         f"Release:        {version.rpm_release}%{{?dist}}",
     )
@@ -151,7 +151,7 @@ def validate_release_version(root: Path, version: ReleaseVersion) -> None:
         ),
         (
             root / "Cargo.lock",
-            r'^\[\[package\]\]\nname = "jame-prompt"\nversion = "([^"]+)"$',
+            r'^\[\[package\]\]\nname = "rprompt"\nversion = "([^"]+)"$',
             "Cargo lock package version",
             version.canonical,
         ),
@@ -168,13 +168,13 @@ def validate_release_version(root: Path, version: ReleaseVersion) -> None:
             "1",
         ),
         (
-            root / "packaging/rpm/jame-prompt.spec",
+            root / "packaging/rpm/rprompt.spec",
             r"^Version:\s+(.+)$",
             "RPM Version",
             version.rpm_version,
         ),
         (
-            root / "packaging/rpm/jame-prompt.spec",
+            root / "packaging/rpm/rprompt.spec",
             r"^Release:\s+(.+)$",
             "RPM Release",
             f"{version.rpm_release}%{{?dist}}",
@@ -253,19 +253,19 @@ def self_test() -> None:
         (root / "packaging/arch").mkdir(parents=True)
         (root / "packaging/rpm").mkdir(parents=True)
         (root / "Cargo.toml").write_text(
-            '[package]\nname = "jame-prompt"\nversion = "1.1.0"\n',
+            '[package]\nname = "rprompt"\nversion = "1.1.0"\n',
             encoding="utf-8",
         )
         (root / "Cargo.lock").write_text(
-            'version = 4\n\n[[package]]\nname = "jame-prompt"\nversion = "1.1.0"\n',
+            'version = 4\n\n[[package]]\nname = "rprompt"\nversion = "1.1.0"\n',
             encoding="utf-8",
         )
         (root / "packaging/arch/PKGBUILD").write_text(
-            "pkgname=jame-prompt\npkgver=1.1.0\npkgrel=4\n",
+            "pkgname=rprompt\npkgver=1.1.0\npkgrel=4\n",
             encoding="utf-8",
         )
-        (root / "packaging/rpm/jame-prompt.spec").write_text(
-            "Name: jame-prompt\nVersion: 1.1.0\nRelease: 1%{?dist}\n",
+        (root / "packaging/rpm/rprompt.spec").write_text(
+            "Name: rprompt\nVersion: 1.1.0\nRelease: 1%{?dist}\n",
             encoding="utf-8",
         )
         try:
@@ -280,7 +280,7 @@ def self_test() -> None:
         assert 'version = "1.2.0-alpha.1"' in (root / "Cargo.toml").read_text()
         assert 'version = "1.2.0-alpha.1"' in (root / "Cargo.lock").read_text()
         assert "pkgver=1.2.0alpha.1" in (root / "packaging/arch/PKGBUILD").read_text()
-        rpm = (root / "packaging/rpm/jame-prompt.spec").read_text()
+        rpm = (root / "packaging/rpm/rprompt.spec").read_text()
         assert "Version:        1.2.0" in rpm
         assert "Release:        0.1.alpha.1%{?dist}" in rpm
 
@@ -289,14 +289,14 @@ def self_test() -> None:
         assert 'version = "1.2.0-beta.1"' in (root / "Cargo.toml").read_text()
         assert 'version = "1.2.0-beta.1"' in (root / "Cargo.lock").read_text()
         assert "pkgver=1.2.0beta.1" in (root / "packaging/arch/PKGBUILD").read_text()
-        rpm = (root / "packaging/rpm/jame-prompt.spec").read_text()
+        rpm = (root / "packaging/rpm/rprompt.spec").read_text()
         assert "Version:        1.2.0" in rpm
         assert "Release:        0.1.beta.1%{?dist}" in rpm
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate and apply a JamePrompt release tag to package metadata."
+        description="Validate and apply a RPrompt release tag to package metadata."
     )
     parser.add_argument("--tag", help="Release tag, for example v1.2.0-beta.1")
     mode = parser.add_mutually_exclusive_group()

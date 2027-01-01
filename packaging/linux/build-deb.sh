@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 
-APP_ID="jame-prompt"
-DESKTOP_APP_ID="io.github.roymejia2217.JamePrompt"
-APP_NAME="JamePrompt"
+APP_ID="rprompt"
+DESKTOP_APP_ID="io.github.roymejia2217.RPrompt"
+APP_NAME="RPrompt"
 MAINTAINER="Roy Mejia <roymejia2217@gmail.com>"
 UPSTREAM_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
 VERSION="${UPSTREAM_VERSION%%-*}"
@@ -30,12 +30,12 @@ if not src.exists():
 img = Image.open(src).convert("RGBA")
 
 for size in [16, 22, 24, 32, 48, 64, 128, 256, 512]:
-    target = Path("assets/icons/hicolor") / f"{size}x{size}" / "apps" / "jame-prompt.png"
+    target = Path("assets/icons/hicolor") / f"{size}x{size}" / "apps" / "rprompt.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     img.resize((size, size), Image.Resampling.LANCZOS).save(target, optimize=True)
 PY
 
-if [ "${JAME_PROMPT_REUSE_RELEASE_BUILD:-0}" = "1" ]; then
+if [ "${R_PROMPT_REUSE_RELEASE_BUILD:-0}" = "1" ]; then
     echo "Reusing existing release binary..."
 else
     cargo build --release --locked
@@ -68,7 +68,7 @@ Maintainer: ${MAINTAINER}
 Installed-Size: ${installed_size}
 Depends: libc6, libgcc-s1, libgtk-3-0, libxdo3, libayatana-appindicator3-1 | libappindicator3-1, libx11-6, libxtst6, libxkbcommon0, libxkbcommon-x11-0, libfontconfig1, libfreetype6, libglib2.0-0, libgdk-pixbuf-2.0-0, hicolor-icon-theme, desktop-file-utils, xdg-desktop-portal, xdg-desktop-portal-gnome
 Description: Lightweight local prompt manager
- JamePrompt is a lightweight local prompt manager with hotkeys,
+ RPrompt is a lightweight local prompt manager with hotkeys,
  clipboard integration, and system tray support.
 EOF
 

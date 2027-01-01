@@ -81,7 +81,7 @@ fn paste_outcome_from_steps(steps: [bool; 4]) -> PasteOutcome {
 
 pub(super) fn paste_to_active_window() -> bool {
     thread::Builder::new()
-        .name("jameprompt-native-paste".into())
+        .name("rprompt-native-paste".into())
         .spawn(|| {
             thread::sleep(Duration::from_millis(150));
 

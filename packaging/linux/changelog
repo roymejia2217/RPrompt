@@ -1,4 +1,4 @@
-jame-prompt (1.1.0) unstable; urgency=medium
+rprompt (1.1.0) unstable; urgency=medium
 
   * Add JSON prompt import and export from settings.
   * Preserve prompt metadata during backup import.
@@ -6,7 +6,7 @@ jame-prompt (1.1.0) unstable; urgency=medium
 
  -- Roy Mejia <roymejia2217@gmail.com>  Mon, 11 May 2026 12:00:00 -0500
 
-jame-prompt (1.0.0) unstable; urgency=medium
+rprompt (1.0.0) unstable; urgency=medium
 
   * Initial Debian package.
   * Install desktop launcher and hicolor icon theme assets.

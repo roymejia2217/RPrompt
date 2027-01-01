@@ -9,8 +9,8 @@ assets directly instead of repackaging binaries in this repository.
 
 For version `1.1.0`, the supported Windows artifacts are:
 
-- `JamePrompt-1.1.0-x64.msi`
-- `JamePrompt-1.1.0-x64-portable.zip`
+- `RPrompt-1.1.0-x64.msi`
+- `RPrompt-1.1.0-x64-portable.zip`
 - `SHA256SUMS`
 
 The MSI is the supported installer for package managers. The portable ZIP is
@@ -42,8 +42,8 @@ Release checklist:
 1. Verify that the MSI URL is reachable from the GitHub Release.
 2. Verify that the checksum in `chocolateyInstall.ps1` matches `SHA256SUMS`.
 3. Update the package version, release notes URL, MSI URL, and checksum only after the MSI is published.
-4. Run `choco pack packaging/chocolatey/jame-prompt.nuspec`.
-5. Test the package locally with `choco install jame-prompt --source <local-package-directory>`.
+4. Run `choco pack packaging/chocolatey/rprompt.nuspec`.
+5. Test the package locally with `choco install rprompt --source <local-package-directory>`.
 6. Test uninstall behavior in the same clean Windows environment.
 7. Push the package to the Chocolatey Community Repository after local install and uninstall are green.
 
@@ -61,11 +61,11 @@ Do not announce Winget or Chocolatey availability until the package has been acc
 ## Native Hotkey and Auto-Paste Integrity Boundary
 
 Windows input injection is subject to User Interface Privilege Isolation (UIPI).
-A normal JamePrompt process can inject keyboard input only into applications at
+A normal RPrompt process can inject keyboard input only into applications at
 an equal or lower integrity level. Automatic paste into an elevated application
 may therefore be blocked by Windows even when the hotkey itself is registered
 correctly.
 
-Run JamePrompt at the same integrity level as the target application when
-validating native auto-paste. JamePrompt must not auto-elevate itself solely to
+Run RPrompt at the same integrity level as the target application when
+validating native auto-paste. RPrompt must not auto-elevate itself solely to
 bypass this operating-system boundary.

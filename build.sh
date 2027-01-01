@@ -2,8 +2,8 @@
 set -uo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_ID="jame-prompt"
-APP_NAME="JamePrompt"
+APP_ID="rprompt"
+APP_NAME="RPrompt"
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT_DIR/Cargo.toml" | head -n 1)"
 TARGET_DIR="$ROOT_DIR/target"
 RPM_TOPDIR="$TARGET_DIR/rpmbuild"
@@ -69,7 +69,7 @@ build_debian() {
     done
 
     log "BUILD debian"
-    if (cd "$ROOT_DIR" && JAME_PROMPT_REUSE_RELEASE_BUILD=1 bash packaging/linux/build-deb.sh); then
+    if (cd "$ROOT_DIR" && R_PROMPT_REUSE_RELEASE_BUILD=1 bash packaging/linux/build-deb.sh); then
         log "DONE debian"
     else
         record_failure "debian" "packaging/linux/build-deb.sh failed"
@@ -83,7 +83,7 @@ build_arch() {
     fi
 
     log "BUILD arch"
-    if (cd "$ROOT_DIR/packaging/arch" && JAME_PROMPT_REUSE_RELEASE_BUILD=1 makepkg -sf --noconfirm); then
+    if (cd "$ROOT_DIR/packaging/arch" && R_PROMPT_REUSE_RELEASE_BUILD=1 makepkg -sf --noconfirm); then
         log "DONE arch"
     else
         record_failure "arch" "makepkg -sf --noconfirm failed"
@@ -123,7 +123,7 @@ build_rpm() {
     if rpmbuild \
         --define "_topdir $RPM_TOPDIR" \
         --define "_sourcedir $RPM_TOPDIR/SOURCES" \
-        -ba "$ROOT_DIR/packaging/rpm/jame-prompt.spec" \
+        -ba "$ROOT_DIR/packaging/rpm/rprompt.spec" \
         >"$rpm_output" 2>&1; then
         rm -f "$rpm_output"
         log "DONE rpm"
@@ -149,7 +149,7 @@ build_appimage() {
     done
 
     log "BUILD appimage"
-    if (cd "$ROOT_DIR" && JAME_PROMPT_REUSE_RELEASE_BUILD=1 bash packaging/appimage/build-appimage.sh); then
+    if (cd "$ROOT_DIR" && R_PROMPT_REUSE_RELEASE_BUILD=1 bash packaging/appimage/build-appimage.sh); then
         log "DONE appimage"
     else
         record_failure "appimage" "packaging/appimage/build-appimage.sh failed"

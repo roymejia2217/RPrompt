@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_ID="jame-prompt"
-DESKTOP_APP_ID="io.github.roymejia2217.JamePrompt"
-APP_NAME="JamePrompt"
+APP_ID="rprompt"
+DESKTOP_APP_ID="io.github.roymejia2217.RPrompt"
+APP_NAME="RPrompt"
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
 ARCH="${ARCH:-x86_64}"
 APPDIR="target/appimage/${APP_NAME}.AppDir"
@@ -43,7 +43,7 @@ if [ -z "$XKBCOMMON_X11_LIB" ]; then
 fi
 require_file "$XKBCOMMON_X11_LIB"
 
-if [ "${JAME_PROMPT_REUSE_RELEASE_BUILD:-0}" != "1" ]; then
+if [ "${R_PROMPT_REUSE_RELEASE_BUILD:-0}" != "1" ]; then
     cargo build --release --locked
 fi
 
@@ -62,7 +62,7 @@ set -euo pipefail
 
 HERE="$(dirname "$(readlink -f "$0")")"
 export LD_LIBRARY_PATH="${HERE}/usr/lib:${LD_LIBRARY_PATH:-}"
-exec "${HERE}/usr/bin/jame-prompt" "$@"
+exec "${HERE}/usr/bin/rprompt" "$@"
 APPRUN
 chmod 755 "$APPDIR/AppRun"
 

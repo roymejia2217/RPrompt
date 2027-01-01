@@ -8,7 +8,7 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product
     Id="*"
-    Name="JamePrompt"
+    Name="RPrompt"
     UpgradeCode="727D035B-A88B-4E52-93CA-879E36D7A02E"
     Manufacturer="Roy Mejia"
     Language="1033"
@@ -18,7 +18,7 @@
     <Package
       Id="*"
       Keywords="Installer"
-      Description="JamePrompt desktop prompt manager"
+      Description="RPrompt desktop prompt manager"
       Manufacturer="Roy Mejia"
       InstallerVersion="500"
       Languages="1033"
@@ -34,25 +34,25 @@
 
     <Icon Id="AppIcon.ico" SourceFile="assets\icons\app_icon.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/roymejia2217/JamePrompt" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/roymejia2217/RPrompt" />
     <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="$(var.PlatformProgramFilesFolder)">
-        <Directory Id="INSTALLFOLDER" Name="JamePrompt">
+        <Directory Id="INSTALLFOLDER" Name="RPrompt">
           <Component Id="ApplicationFiles" Guid="FF5F63D3-87B1-4605-9EDB-C19B7334D520" Win64="yes">
             <File
-              Id="JamePromptExecutable"
-              Name="jame-prompt.exe"
+              Id="RPromptExecutable"
+              Name="rprompt.exe"
               DiskId="1"
-              Source="$(var.CargoTargetBinDir)\jame-prompt.exe"
+              Source="$(var.CargoTargetBinDir)\rprompt.exe"
               KeyPath="yes"
               Checksum="yes" />
             <File Id="LicenseFile" Name="LICENSE" DiskId="1" Source="LICENSE" />
             <File Id="ReadmeFile" Name="README.md" DiskId="1" Source="README.md" />
             <RegistryValue
               Root="HKLM"
-              Key="Software\JamePrompt"
+              Key="Software\RPrompt"
               Name="installed"
               Type="integer"
               Value="1" />
@@ -61,7 +61,7 @@
       </Directory>
 
       <Directory Id="ProgramMenuFolder">
-        <Directory Id="ApplicationProgramsFolder" Name="JamePrompt" />
+        <Directory Id="ApplicationProgramsFolder" Name="RPrompt" />
       </Directory>
     </Directory>
 
@@ -69,15 +69,15 @@
       <Component Id="ApplicationShortcut" Guid="9B01EB53-DD71-4762-8C32-63FCFFC6825A" Win64="yes">
         <Shortcut
           Id="ApplicationStartMenuShortcut"
-          Name="JamePrompt"
-          Description="JamePrompt desktop prompt manager"
-          Target="[INSTALLFOLDER]jame-prompt.exe"
+          Name="RPrompt"
+          Description="RPrompt desktop prompt manager"
+          Target="[INSTALLFOLDER]rprompt.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon.ico" />
         <RemoveFolder Id="ApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
         <RegistryValue
           Root="HKCU"
-          Key="Software\JamePrompt"
+          Key="Software\RPrompt"
           Name="installed"
           Type="integer"
           Value="1"
@@ -87,8 +87,8 @@
 
     <Feature
       Id="MainApplication"
-      Title="JamePrompt"
-      Description="Installs JamePrompt and its Start Menu shortcut."
+      Title="RPrompt"
+      Description="Installs RPrompt and its Start Menu shortcut."
       Level="1"
       ConfigurableDirectory="INSTALLFOLDER"
       AllowAdvertise="no"

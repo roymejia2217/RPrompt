@@ -227,36 +227,35 @@ mod tests {
 
     #[test]
     fn test_desktop_entry_contents_includes_app_metadata() {
-        let contents = desktop_entry_contents(Path::new("/opt/jame-prompt/jame-prompt"));
+        let contents = desktop_entry_contents(Path::new("/opt/rprompt/rprompt"));
         assert!(contents.contains(&format!("Name={APP_NAME}")));
         assert!(contents.contains(&format!("Comment={APP_DESCRIPTION}")));
-        assert!(contents.contains("Exec=\"/opt/jame-prompt/jame-prompt\""));
+        assert!(contents.contains("Exec=\"/opt/rprompt/rprompt\""));
         assert!(contents.contains(&format!("Icon={APP_ID}")));
     }
 
     #[test]
     fn test_desktop_entry_contents_starts_minimized_from_autostart() {
-        let contents = desktop_entry_contents(Path::new("/opt/jame-prompt/jame-prompt"));
+        let contents = desktop_entry_contents(Path::new("/opt/rprompt/rprompt"));
 
-        assert!(contents.contains("Exec=\"/opt/jame-prompt/jame-prompt\" --start-minimized"));
+        assert!(contents.contains("Exec=\"/opt/rprompt/rprompt\" --start-minimized"));
     }
 
     #[test]
     fn test_desktop_entry_contents_quotes_path_without_quoting_start_argument() {
-        let contents = desktop_entry_contents(Path::new("/opt/Jame Prompt/jame-prompt"));
+        let contents = desktop_entry_contents(Path::new("/opt/R Prompt/rprompt"));
 
-        assert!(contents.contains("Exec=\"/opt/Jame Prompt/jame-prompt\" --start-minimized"));
+        assert!(contents.contains("Exec=\"/opt/R Prompt/rprompt\" --start-minimized"));
     }
 
     #[test]
     fn test_windows_run_command_appends_start_minimized_argument() {
-        let command =
-            windows_run_command(Path::new(r"C:\Program Files\JamePrompt\jame-prompt.exe"));
+        let command = windows_run_command(Path::new(r"C:\Program Files\RPrompt\rprompt.exe"));
 
         assert_eq!(
             command,
             format!(
-                "\"C:\\Program Files\\JamePrompt\\jame-prompt.exe\" {}",
+                "\"C:\\Program Files\\RPrompt\\rprompt.exe\" {}",
                 START_MINIMIZED_ARG
             )
         );
@@ -266,7 +265,7 @@ mod tests {
     #[test]
     fn test_sync_at_writes_desktop_entry() {
         let temp = tempdir().expect("Failed to create temp dir");
-        let executable = temp.path().join("bin/jame-prompt");
+        let executable = temp.path().join("bin/rprompt");
 
         sync_at(temp.path(), true, Some(&executable)).expect("Autostart sync should succeed");
 
@@ -281,7 +280,7 @@ mod tests {
     #[test]
     fn test_sync_at_removes_desktop_entry() {
         let temp = tempdir().expect("Failed to create temp dir");
-        let executable = temp.path().join("bin/jame-prompt");
+        let executable = temp.path().join("bin/rprompt");
 
         sync_at(temp.path(), true, Some(&executable)).expect("Autostart sync should succeed");
         let desktop_entry = desktop_entry_path(temp.path());
@@ -303,7 +302,7 @@ mod tests {
         let blocked_autostart_dir = temp.path().join("autostart");
         fs::write(&blocked_autostart_dir, b"blocked").expect("Failed to block autostart dir");
 
-        let executable = temp.path().join("bin/jame-prompt");
+        let executable = temp.path().join("bin/rprompt");
         let result = sync_at(temp.path(), true, Some(&executable));
 
         assert!(

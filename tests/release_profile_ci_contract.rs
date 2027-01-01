@@ -24,11 +24,11 @@ fn protected_ci_runs_release_profile_native_artifact_smokes() {
         "APPIMAGE_EXTRACT_AND_RUN: \"1\"",
         "scripts/smoke/native-hotkey-x11.sh \"$APPIMAGE\"",
         "- name: Build Windows release native hotkey binary",
-        "cargo build --release --locked --target x86_64-pc-windows-msvc --bin jame-prompt",
+        "cargo build --release --locked --target x86_64-pc-windows-msvc --bin rprompt",
         "- name: Validate Windows release runtime dependencies",
         "scripts/validate_windows_runtime.ps1",
         "- name: Run Windows release native hotkey auto-paste smoke",
-        "./target/x86_64-pc-windows-msvc/release/jame-prompt.exe",
+        "./target/x86_64-pc-windows-msvc/release/rprompt.exe",
     ] {
         assert!(
             ci.contains(required),

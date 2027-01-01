@@ -68,13 +68,13 @@ fn linux_ci_enforces_readme_policy_fail_closed_with_pinned_containers() {
     for required in [
         "Enforce Standard Readme and remark-lint",
         "docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c",
-        r#"--volume "$PWD:/JamePrompt""#,
-        "--workdir /JamePrompt",
+        r#"--volume "$PWD:/RPrompt""#,
+        "--workdir /RPrompt",
         "NPM_CONFIG_IGNORE_SCRIPTS=true npm ci",
         "ci/readme-policy/node_modules/.bin/remark README.md --frail --rc-path ci/readme-policy/.remarkrc.json",
         "Check README links",
         "lycheeverse/lychee:0.24.2@sha256:e2d19e57cf6ab037026f20b8e449a1f30d9d7f81eef4194763aab2eab20bd28d",
-        r#"--volume "$PWD:/JamePrompt:ro""#,
+        r#"--volume "$PWD:/RPrompt:ro""#,
         "--no-progress --root-dir . README.md",
     ] {
         assert!(
@@ -92,7 +92,7 @@ fn readme_preserves_visual_identity_with_standard_readme_structure() {
     let readme = read_file("README.md");
 
     assert!(
-        readme.starts_with("# JamePrompt\n\n![JamePrompt banner](docs/banner.webp)\n"),
+        readme.starts_with("# RPrompt\n\n![RPrompt banner](docs/banner.webp)\n"),
         "README must start with the canonical title followed by the local banner"
     );
 

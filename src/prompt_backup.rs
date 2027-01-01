@@ -6,7 +6,7 @@ use std::fmt;
 
 pub const PROMPT_BACKUP_SCHEMA_VERSION: u32 = 1;
 pub const PROMPT_BACKUP_FILE_EXTENSION: &str = "json";
-pub const PROMPT_BACKUP_DEFAULT_FILE_NAME: &str = "jame-prompt-backup.json";
+pub const PROMPT_BACKUP_DEFAULT_FILE_NAME: &str = "rprompt-backup.json";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PromptBackup {
@@ -253,7 +253,7 @@ mod tests {
         let restored = PromptBackup::from_json(&json).expect("Backup should deserialize");
         let restored_prompt = restored.prompts.first().expect("Prompt should exist");
 
-        assert_eq!(restored.app_name, "JamePrompt");
+        assert_eq!(restored.app_name, "RPrompt");
         assert_eq!(restored.schema_version, PROMPT_BACKUP_SCHEMA_VERSION);
         assert_eq!(restored_prompt.id, "Alpha-id");
         assert_eq!(restored_prompt.hotkey, Some("Ctrl+A".to_string()));
@@ -268,7 +268,7 @@ mod tests {
     #[test]
     fn prompt_backup_rejects_unknown_schema_version() {
         let json =
-            r#"{"app_name":"JamePrompt","app_version":"9.9.9","schema_version":999,"prompts":[]}"#;
+            r#"{"app_name":"RPrompt","app_version":"9.9.9","schema_version":999,"prompts":[]}"#;
 
         let error = PromptBackup::from_json(json).expect_err("Unknown schema should fail");
 

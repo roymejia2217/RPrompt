@@ -20,12 +20,12 @@ pub struct PerfConfig {
 impl PerfConfig {
     pub fn from_env() -> Self {
         Self {
-            enabled: read_env_bool("JAME_PROMPT_PERF"),
-            report_path: env::var("JAME_PROMPT_PERF_REPORT_PATH")
+            enabled: read_env_bool("R_PROMPT_PERF"),
+            report_path: env::var("R_PROMPT_PERF_REPORT_PATH")
                 .ok()
                 .map(PathBuf::from),
             slow_operation_threshold: Duration::from_millis(read_env_u64(
-                "JAME_PROMPT_PERF_SLOW_MS",
+                "R_PROMPT_PERF_SLOW_MS",
                 DEFAULT_SLOW_OPERATION_THRESHOLD_MS,
             )),
         }

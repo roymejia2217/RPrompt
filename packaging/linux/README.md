@@ -1,6 +1,6 @@
 # Linux Packaging
 
-JamePrompt supports native Linux package formats that preserve the full product
+RPrompt supports native Linux package formats that preserve the full product
 surface: global hotkeys, clipboard copy, paste simulation, system tray behavior,
 desktop launch integration, and autostart.
 
@@ -17,8 +17,8 @@ reduced in any distributed version.
 |---|---|---|---|
 | Debian and Ubuntu | `.deb` | Supported | `packaging/linux/build-deb.sh` |
 | Arch Linux | `pkg.tar.zst` through `makepkg` | Supported recipe | `packaging/arch/PKGBUILD` |
-| Fedora | `.rpm` | Supported recipe | `packaging/rpm/jame-prompt.spec` |
-| RHEL-compatible distributions | `.rpm` | Supported recipe | `packaging/rpm/jame-prompt.spec` |
+| Fedora | `.rpm` | Supported recipe | `packaging/rpm/rprompt.spec` |
+| RHEL-compatible distributions | `.rpm` | Supported recipe | `packaging/rpm/rprompt.spec` |
 | AppImage | `.AppImage` | Supported portable build | `packaging/appimage/build-appimage.sh` |
 
 ## Runtime Requirements
@@ -39,13 +39,13 @@ Validate every release artifact before publishing:
 1. Build the release binary with `cargo build --release --locked`.
 2. Run `cargo test --locked`.
 3. Install the package on a clean target system.
-4. Launch `jame-prompt` from a terminal.
-5. Launch JamePrompt from the desktop menu.
+4. Launch `rprompt` from a terminal.
+5. Launch RPrompt from the desktop menu.
 6. Confirm the application icon appears in the menu and window switcher.
 7. Create, edit, delete, favorite, search, and copy a prompt.
 8. Enable global hotkeys and verify shortcut-triggered clipboard copy.
 9. Verify paste simulation into another X11 application.
-10. Close the window and confirm JamePrompt stays available from the system tray.
+10. Close the window and confirm RPrompt stays available from the system tray.
 11. Restore the window from the tray icon and tray menu.
 12. Enable autostart, log out, log in, and confirm the app starts minimized.
 13. Disable autostart and confirm the autostart desktop entry is removed.

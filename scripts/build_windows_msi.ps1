@@ -20,13 +20,13 @@ else {
 }
 
 $ResolvedBinaryDirectory = (Resolve-Path $BinaryDirectory).Path
-$Binary = Join-Path $ResolvedBinaryDirectory "jame-prompt.exe"
+$Binary = Join-Path $ResolvedBinaryDirectory "rprompt.exe"
 if (-not (Test-Path $Binary)) {
     throw "Expected release binary not found: $Binary"
 }
 
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
-$OutputPath = Join-Path $OutputDirectory "JamePrompt-$Version-x64.msi"
+$OutputPath = Join-Path $OutputDirectory "RPrompt-$Version-x64.msi"
 
 $cargoArgs = @(
     "wix",

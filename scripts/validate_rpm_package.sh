@@ -2,9 +2,9 @@
 set -euo pipefail
 
 PACKAGE_PATH="${1:-}"
-SPEC_PATH="${2:-packaging/rpm/jame-prompt.spec}"
-EXPECTED_BINARY="/usr/bin/jame-prompt"
-EXPECTED_DESKTOP="/usr/share/applications/io.github.roymejia2217.JamePrompt.desktop"
+SPEC_PATH="${2:-packaging/rpm/rprompt.spec}"
+EXPECTED_BINARY="/usr/bin/rprompt"
+EXPECTED_DESKTOP="/usr/share/applications/io.github.roymejia2217.RPrompt.desktop"
 
 fail() {
     echo "RPM package validation failed: $1" >&2

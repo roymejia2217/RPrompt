@@ -86,7 +86,7 @@ def fetch_workflow_runs(repository: str, sha: str) -> dict[str, Any]:
     try:
         response = request_json(
             url,
-            user_agent="JamePrompt-release-evidence",
+            user_agent="RPrompt-release-evidence",
             token=github_token(required=False),
         )
     except GitHubApiError as error:

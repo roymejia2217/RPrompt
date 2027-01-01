@@ -22,7 +22,7 @@ fn release_source_version_check_covers_all_tracked_package_metadata() {
         "Cargo.toml",
         "Cargo.lock",
         "packaging/arch/PKGBUILD",
-        "packaging/rpm/jame-prompt.spec",
+        "packaging/rpm/rprompt.spec",
         "release source version mismatch",
     ] {
         assert!(
@@ -129,7 +129,7 @@ fn tracked_release_candidate_identity_is_v1_2_0_beta_10() {
     let cargo = read_file("Cargo.toml");
     let lock = read_file("Cargo.lock");
     let arch = read_file("packaging/arch/PKGBUILD");
-    let rpm = read_file("packaging/rpm/jame-prompt.spec");
+    let rpm = read_file("packaging/rpm/rprompt.spec");
     let changelog = read_file("CHANGELOG.md");
 
     assert!(
@@ -137,7 +137,7 @@ fn tracked_release_candidate_identity_is_v1_2_0_beta_10() {
         "Cargo package version must match v1.2.0-beta.10"
     );
     assert!(
-        lock.contains("[[package]]\nname = \"jame-prompt\"\nversion = \"1.2.0-beta.10\""),
+        lock.contains("[[package]]\nname = \"rprompt\"\nversion = \"1.2.0-beta.10\""),
         "Cargo.lock package version must match v1.2.0-beta.10"
     );
     assert!(

@@ -111,11 +111,11 @@ def expect_error(
 
 
 def self_test() -> None:
-    with tempfile.TemporaryDirectory(prefix="jameprompt-release-assets-") as temp:
+    with tempfile.TemporaryDirectory(prefix="rprompt-release-assets-") as temp:
         root = Path(temp)
         asset_dir = root / "assets"
         asset_dir.mkdir()
-        first = asset_dir / "jame-prompt.bin"
+        first = asset_dir / "rprompt.bin"
         second = asset_dir / "SHA256SUMS"
         first.write_bytes(b"artifact-bytes")
         second.write_text("checksum manifest\n", encoding="utf-8")

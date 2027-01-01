@@ -255,7 +255,7 @@ jobs:
 
       - name: Install verified AppImage tools
         run: |
-          TOOL_DIR="$RUNNER_TEMP/jameprompt-appimage-tools"
+          TOOL_DIR="$RUNNER_TEMP/rprompt-appimage-tools"
           scripts/install_appimage_tools.sh "$TOOL_DIR"
           echo "$TOOL_DIR" >> "$GITHUB_PATH"
 
@@ -308,7 +308,7 @@ jobs:
           python scripts/prepare_release_version.py --tag "$env:RELEASE_REF" --check
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
           $isPrerelease = $version.Contains("-").ToString().ToLowerInvariant()
-          "JAMEPROMPT_IS_PRERELEASE=$isPrerelease" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "RPROMPT_IS_PRERELEASE=$isPrerelease" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
@@ -317,11 +317,11 @@ jobs:
           targets: ${{ env.WINDOWS_TARGET }}
 
       - name: Install pinned WiX Toolset
-        if: env.JAMEPROMPT_IS_PRERELEASE != 'true'
+        if: env.RPROMPT_IS_PRERELEASE != 'true'
         run: choco install wixtoolset --version 3.14.1.20250415 --no-progress -y
 
       - name: Install pinned cargo-wix
-        if: env.JAMEPROMPT_IS_PRERELEASE != 'true'
+        if: env.RPROMPT_IS_PRERELEASE != 'true'
         run: cargo install cargo-wix --version 0.3.9 --locked
 
       - name: Build Windows binaries
@@ -333,7 +333,7 @@ jobs:
 
       - name: Run Windows release native hotkey auto-paste smoke
         shell: pwsh
-        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/$env:WINDOWS_TARGET/release/jame-prompt.exe
+        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/$env:WINDOWS_TARGET/release/rprompt.exe
 
       - name: Create portable archive
         shell: pwsh
@@ -342,7 +342,7 @@ jobs:
           $binaryNames = cargo metadata --format-version 1 --no-deps | ConvertFrom-Json |
             ForEach-Object { $_.packages } |
             ForEach-Object { $_ } |
-            Where-Object { $_.name -eq "jame-prompt" } |
+            Where-Object { $_.name -eq "rprompt" } |
             ForEach-Object { $_.targets } |
             Where-Object { $_.kind -contains "bin" } |
             ForEach-Object { $_.name }
@@ -361,29 +361,29 @@ jobs:
             }
             Copy-Item $source "$portableRoot/$binaryName.exe"
           }
-          Compress-Archive -Path "$portableRoot/*" -DestinationPath "target/JamePrompt-$version-x64-portable.zip" -Force
+          Compress-Archive -Path "$portableRoot/*" -DestinationPath "target/RPrompt-$version-x64-portable.zip" -Force
 
       - name: Build MSI
-        if: env.JAMEPROMPT_IS_PRERELEASE != 'true'
+        if: env.RPROMPT_IS_PRERELEASE != 'true'
         shell: pwsh
         run: ./scripts/build_windows_msi.ps1 -Target $env:WINDOWS_TARGET -BinaryDirectory ./target/$env:WINDOWS_TARGET/release
 
       - name: Validate MSI install and uninstall
-        if: env.JAMEPROMPT_IS_PRERELEASE != 'true'
+        if: env.RPROMPT_IS_PRERELEASE != 'true'
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
-          ./scripts/validate_windows_msi.ps1 -MsiPath "./target/wix/JamePrompt-$version-x64.msi"
+          ./scripts/validate_windows_msi.ps1 -MsiPath "./target/wix/RPrompt-$version-x64.msi"
 
       - name: Upload portable archive
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-portable
-          path: target/JamePrompt-*-x64-portable.zip
+          path: target/RPrompt-*-x64-portable.zip
           if-no-files-found: error
 
       - name: Upload MSI
-        if: env.JAMEPROMPT_IS_PRERELEASE != 'true'
+        if: env.RPROMPT_IS_PRERELEASE != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-msi

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and render JamePrompt release metadata from CHANGELOG.md."""
+"""Validate and render RPrompt release metadata from CHANGELOG.md."""
 
 from __future__ import annotations
 
@@ -245,7 +245,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 def self_test() -> None:
-    with tempfile.TemporaryDirectory(prefix="jameprompt-release-metadata-") as temp:
+    with tempfile.TemporaryDirectory(prefix="rprompt-release-metadata-") as temp:
         root = Path(temp)
         for tag in ("v1.2.0-alpha.1", "v1.2.0-beta.10", "v1.2.0"):
             version = parse_tag(tag)
@@ -307,7 +307,7 @@ def self_test() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate JamePrompt release metadata from CHANGELOG.md."
+        description="Validate RPrompt release metadata from CHANGELOG.md."
     )
     parser.add_argument("--tag")
     parser.add_argument("--changelog", type=Path, default=Path("CHANGELOG.md"))

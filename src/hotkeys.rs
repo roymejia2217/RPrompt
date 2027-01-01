@@ -14,7 +14,7 @@ mod portal;
 #[cfg(target_os = "linux")]
 mod remote_desktop;
 
-/// Formats a keyboard key and modifiers into JamePrompt's portable hotkey notation.
+/// Formats a keyboard key and modifiers into RPrompt's portable hotkey notation.
 pub fn format_hotkey(key: &Key, modifiers: Modifiers) -> Option<String> {
     let mut parts: Vec<&str> = Vec::new();
 

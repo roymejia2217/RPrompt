@@ -4,17 +4,17 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Expected = "JamePrompt native smoke ñ 123"
+$Expected = "RPrompt native smoke ñ 123"
 $ResolvedBinary = (Resolve-Path $Binary).Path
-$TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("jameprompt-hotkey-smoke-" + [Guid]::NewGuid())
-$StdoutLog = Join-Path $TempDir "jame-prompt.stdout.log"
-$StderrLog = Join-Path $TempDir "jame-prompt.stderr.log"
+$TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("rprompt-hotkey-smoke-" + [Guid]::NewGuid())
+$StdoutLog = Join-Path $TempDir "rprompt.stdout.log"
+$StderrLog = Join-Path $TempDir "rprompt.stderr.log"
 $App = $null
 $script:Success = $false
 $script:Failure = $null
 
 New-Item -ItemType Directory -Path $TempDir | Out-Null
-$env:JAME_PROMPT_UI_SMOKE_DURATION_MS = "30000"
+$env:R_PROMPT_UI_SMOKE_DURATION_MS = "30000"
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -23,7 +23,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-public static class JamePromptNativeHotkeySmokeInput
+public static class RPromptNativeHotkeySmokeInput
 {
     private const uint INPUT_KEYBOARD = 1;
     private const uint KEYEVENTF_KEYUP = 0x0002;
@@ -136,11 +136,11 @@ try {
     Start-Sleep -Milliseconds 1500
 
     if ($App.HasExited) {
-        throw "JamePrompt exited before the smoke target was created. Exit code: $($App.ExitCode)"
+        throw "RPrompt exited before the smoke target was created. Exit code: $($App.ExitCode)"
     }
 
     $Form = New-Object System.Windows.Forms.Form
-    $Form.Text = "JamePrompt Native Hotkey Smoke Target"
+    $Form.Text = "RPrompt Native Hotkey Smoke Target"
     $Form.Width = 700
     $Form.Height = 180
     $Form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
@@ -158,7 +158,7 @@ try {
         $Trigger.Stop()
 
         if ($App.HasExited) {
-            $script:Failure = "JamePrompt exited before the global hotkey was injected"
+            $script:Failure = "RPrompt exited before the global hotkey was injected"
             $Form.Close()
             return
         }
@@ -166,17 +166,17 @@ try {
         $Form.Activate()
         $TextBox.Focus() | Out-Null
         [System.Windows.Forms.Application]::DoEvents()
-        [JamePromptNativeHotkeySmokeInput]::SetForegroundWindow($Form.Handle) | Out-Null
+        [RPromptNativeHotkeySmokeInput]::SetForegroundWindow($Form.Handle) | Out-Null
         Start-Sleep -Milliseconds 100
 
-        if ([JamePromptNativeHotkeySmokeInput]::GetForegroundWindow() -ne $Form.Handle) {
+        if ([RPromptNativeHotkeySmokeInput]::GetForegroundWindow() -ne $Form.Handle) {
             $script:Failure = "WinForms target could not become the foreground window"
             $Form.Close()
             return
         }
 
         try {
-            [JamePromptNativeHotkeySmokeInput]::SendCtrlShiftP()
+            [RPromptNativeHotkeySmokeInput]::SendCtrlShiftP()
         }
         catch {
             $script:Failure = "Failed to inject the smoke hotkey with SendInput: $($_.Exception.Message)"
@@ -188,7 +188,7 @@ try {
     $Timeout.Interval = 10000
     $Timeout.Add_Tick({
         $Timeout.Stop()
-        $script:Failure = "Timed out waiting for JamePrompt to paste into the WinForms target. Actual text: '$($TextBox.Text)'"
+        $script:Failure = "Timed out waiting for RPrompt to paste into the WinForms target. Actual text: '$($TextBox.Text)'"
         $Form.Close()
     })
 
@@ -235,11 +235,11 @@ finally {
 
     if (-not $script:Success) {
         if (Test-Path $StdoutLog) {
-            Write-Host "----- JamePrompt stdout -----"
+            Write-Host "----- RPrompt stdout -----"
             Get-Content $StdoutLog
         }
         if (Test-Path $StderrLog) {
-            Write-Host "----- JamePrompt stderr -----"
+            Write-Host "----- RPrompt stderr -----"
             Get-Content $StderrLog
         }
     }

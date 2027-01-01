@@ -5,13 +5,13 @@ param(
 
 $ErrorActionPreference = "Stop"
 $ResolvedMsi = (Resolve-Path $MsiPath).Path
-$InstallDirectory = Join-Path $env:ProgramFiles "JamePrompt"
-$InstalledBinary = Join-Path $InstallDirectory "jame-prompt.exe"
-$MachineMarker = "HKLM:\SOFTWARE\JamePrompt"
-$UserShortcutMarker = "HKCU:\SOFTWARE\JamePrompt"
-$CommonShortcut = Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\JamePrompt\JamePrompt.lnk"
-$UserShortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\JamePrompt\JamePrompt.lnk"
-$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("jameprompt-msi-" + [Guid]::NewGuid())
+$InstallDirectory = Join-Path $env:ProgramFiles "RPrompt"
+$InstalledBinary = Join-Path $InstallDirectory "rprompt.exe"
+$MachineMarker = "HKLM:\SOFTWARE\RPrompt"
+$UserShortcutMarker = "HKCU:\SOFTWARE\RPrompt"
+$CommonShortcut = Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\RPrompt\RPrompt.lnk"
+$UserShortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\RPrompt\RPrompt.lnk"
+$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("rprompt-msi-" + [Guid]::NewGuid())
 $InstallLog = Join-Path $TempRoot "install.log"
 $UninstallLog = Join-Path $TempRoot "uninstall.log"
 $Installed = $false
@@ -37,7 +37,7 @@ function Invoke-MsiExec {
     }
 }
 
-function Get-JamePromptUninstallEntries {
+function Get-RPromptUninstallEntries {
     $paths = @(
         "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
         "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*"
@@ -46,7 +46,7 @@ function Get-JamePromptUninstallEntries {
     @(
         foreach ($path in $paths) {
             Get-ItemProperty -Path $path -ErrorAction SilentlyContinue |
-                Where-Object { $_.DisplayName -eq "JamePrompt" }
+                Where-Object { $_.DisplayName -eq "RPrompt" }
         }
     )
 }
@@ -66,9 +66,9 @@ try {
         throw "MSI install did not create expected binary: $InstalledBinary"
     }
 
-    $uninstallEntries = @(Get-JamePromptUninstallEntries)
+    $uninstallEntries = @(Get-RPromptUninstallEntries)
     if ($uninstallEntries.Count -lt 1) {
-        throw "MSI install did not register JamePrompt in Windows Apps & Features"
+        throw "MSI install did not register RPrompt in Windows Apps & Features"
     }
 
     if (-not (Test-Path $MachineMarker)) {
@@ -87,7 +87,7 @@ try {
     ./scripts/smoke/native-hotkey-windows.ps1 -Binary $InstalledBinary
 }
 finally {
-    if ($Installed -or (Test-Path $InstalledBinary) -or @(Get-JamePromptUninstallEntries).Count -gt 0) {
+    if ($Installed -or (Test-Path $InstalledBinary) -or @(Get-RPromptUninstallEntries).Count -gt 0) {
         Invoke-MsiExec -Phase "MSI uninstall" -Arguments @(
             "/x",
             (Quote-Argument $ResolvedMsi),
@@ -101,7 +101,7 @@ finally {
     if (Test-Path $InstalledBinary) {
         throw "MSI uninstall left installed binary behind: $InstalledBinary"
     }
-    if (@(Get-JamePromptUninstallEntries).Count -gt 0) {
+    if (@(Get-RPromptUninstallEntries).Count -gt 0) {
         throw "MSI uninstall left Apps & Features registration behind"
     }
     if (Test-Path $MachineMarker) {

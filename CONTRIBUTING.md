@@ -1,12 +1,12 @@
-# Contributing to JamePrompt
+# Contributing to RPrompt
 
 ## Repository metadata standards
 
-JamePrompt treats repository metadata as executable acceptance input, not as prose-only policy.
+RPrompt treats repository metadata as executable acceptance input, not as prose-only policy.
 The authoritative standards and repository profiles are:
 
 - **Commits:** [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) through pinned Commitlint.
-- **Pull requests:** GitHub pull request templates plus the checked-in JamePrompt body schema.
+- **Pull requests:** GitHub pull request templates plus the checked-in RPrompt body schema.
 - **Versions and tags:** [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 - **Release notes:** [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) categories and ordering.
 
@@ -29,7 +29,7 @@ The scope is optional. The configured conventional type vocabulary is `build`, `
 `test`. Breaking changes use `!` before the colon and/or the standard
 `BREAKING CHANGE:` footer.
 
-JamePrompt deliberately uses a stricter Conventional Commits profile: the body is required,
+RPrompt deliberately uses a stricter Conventional Commits profile: the body is required,
 must be separated from the header by a blank line, and must contain at least 20 characters.
 Trailers remain optional and, when present, must be separated from the body by a blank line.
 PR titles use the same Conventional Commit header grammar but do not require a body.

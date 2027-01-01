@@ -56,7 +56,7 @@ fn debian_package_validator_checks_metadata_payload_dependencies_and_lintian() {
     let validator = read_file("scripts/validate_deb_package.sh");
 
     for required in [
-        "EXPECTED_NAME=\"jame-prompt\"",
+        "EXPECTED_NAME=\"rprompt\"",
         "dpkg-deb -f",
         "dpkg-deb --extract",
         "dpkg-deb --control",
@@ -64,8 +64,8 @@ fn debian_package_validator_checks_metadata_payload_dependencies_and_lintian() {
         "libxkbcommon-x11-0",
         "xdg-desktop-portal",
         "xdg-desktop-portal-gnome",
-        "usr/bin/jame-prompt",
-        "usr/share/applications/io.github.roymejia2217.JamePrompt.desktop",
+        "usr/bin/rprompt",
+        "usr/share/applications/io.github.roymejia2217.RPrompt.desktop",
         "DEBIAN/postinst",
         "DEBIAN/postrm",
         "lintian --fail-on error",

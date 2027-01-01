@@ -66,7 +66,7 @@ impl PortalHotkeyService {
         let worker_active_routes = Arc::clone(&active_routes);
 
         thread::Builder::new()
-            .name("jameprompt-wayland-shortcuts".into())
+            .name("rprompt-wayland-shortcuts".into())
             .spawn(move || {
                 portal_worker(worker_bindings, worker_active_routes, refresh_rx, init_tx)
             })
@@ -712,7 +712,7 @@ mod tests {
 
     #[test]
     fn initialization_reports_bus_connection_error() {
-        const CHILD: &str = "JAME_PROMPT_TEST_BUS_FAILURE";
+        const CHILD: &str = "R_PROMPT_TEST_BUS_FAILURE";
         if std::env::var_os(CHILD).is_none() {
             let directory = tempfile::tempdir().expect("isolated bus directory");
             let output = std::process::Command::new(std::env::current_exe().unwrap())

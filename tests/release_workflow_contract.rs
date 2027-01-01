@@ -112,7 +112,7 @@ fn windows_release_job_smokes_release_binary_before_packaging() {
     );
     assert!(
         windows_job.contains(
-            "./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/$env:WINDOWS_TARGET/release/jame-prompt.exe"
+            "./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/$env:WINDOWS_TARGET/release/rprompt.exe"
         ),
         "Windows release smoke must execute the release-profile binary"
     );

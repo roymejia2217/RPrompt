@@ -5,7 +5,7 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 use tempfile::tempdir;
 
-const APP_WINDOW_CLASS: &str = "io.github.roymejia2217.JamePrompt";
+const APP_WINDOW_CLASS: &str = "io.github.roymejia2217.RPrompt";
 
 fn xdotool(args: &[&str]) {
     let output = Command::new("xdotool")
@@ -88,14 +88,14 @@ fn ui_smoke_runs_real_window_activity_and_writes_a_report() {
 
     let dir = tempdir().expect("temporary directory should be created");
     let report_path = dir.path().join("ui-smoke-report.json");
-    let binary = env!("CARGO_BIN_EXE_jame-prompt");
+    let binary = env!("CARGO_BIN_EXE_rprompt");
 
     let mut child = Command::new(binary)
         .arg("--ui-smoke")
-        .env("JAME_PROMPT_PERF", "1")
-        .env("JAME_PROMPT_PERF_REPORT_PATH", &report_path)
+        .env("R_PROMPT_PERF", "1")
+        .env("R_PROMPT_PERF_REPORT_PATH", &report_path)
         .env("XDG_DATA_HOME", dir.path())
-        .env("JAME_PROMPT_UI_SMOKE_DURATION_MS", "12000")
+        .env("R_PROMPT_UI_SMOKE_DURATION_MS", "12000")
         .spawn()
         .expect("UI smoke binary should start");
 

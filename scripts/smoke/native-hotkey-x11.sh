@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BINARY="${1:-target/debug/jame-prompt}"
-EXPECTED='JamePrompt native smoke ñ 123'
-TARGET_TITLE='JamePrompt Native Hotkey Smoke Target'
+BINARY="${1:-target/debug/rprompt}"
+EXPECTED='RPrompt native smoke ñ 123'
+TARGET_TITLE='RPrompt Native Hotkey Smoke Target'
 TEMP_DIR="$(mktemp -d)"
-APP_LOG="$TEMP_DIR/jame-prompt.log"
+APP_LOG="$TEMP_DIR/rprompt.log"
 TARGET_OUTPUT="$TEMP_DIR/target.txt"
 APP_PID=""
 TARGET_PID=""
@@ -24,7 +24,7 @@ trap cleanup EXIT
 fail() {
     echo "native hotkey X11 smoke failed: $1" >&2
     if [[ -f "$APP_LOG" ]]; then
-        echo "----- JamePrompt log -----" >&2
+        echo "----- RPrompt log -----" >&2
         cat "$APP_LOG" >&2 || true
     fi
     exit 1
@@ -41,7 +41,7 @@ fi
 export XDG_SESSION_TYPE=x11
 export GDK_BACKEND=x11
 export GTK_A11Y=none
-export JAME_PROMPT_UI_SMOKE_DURATION_MS=30000
+export R_PROMPT_UI_SMOKE_DURATION_MS=30000
 
 "$BINARY" --native-hotkey-smoke >"$APP_LOG" 2>&1 &
 APP_PID=$!
@@ -49,10 +49,10 @@ APP_PID=$!
 APP_WINDOW=""
 for _ in $(seq 1 100); do
     if ! kill -0 "$APP_PID" 2>/dev/null; then
-        fail "JamePrompt exited before registering the smoke hotkey"
+        fail "RPrompt exited before registering the smoke hotkey"
     fi
 
-    APP_WINDOW="$(xdotool search --name '^JamePrompt$' 2>/dev/null | head -n 1 || true)"
+    APP_WINDOW="$(xdotool search --name '^RPrompt$' 2>/dev/null | head -n 1 || true)"
     if [[ -n "$APP_WINDOW" ]]; then
         break
     fi
@@ -60,10 +60,10 @@ for _ in $(seq 1 100); do
 done
 
 if [[ -z "$APP_WINDOW" ]]; then
-    fail "JamePrompt window did not appear"
+    fail "RPrompt window did not appear"
 fi
 
-zenity --entry --title="$TARGET_TITLE" --text="Waiting for JamePrompt auto-paste..." >"$TARGET_OUTPUT" &
+zenity --entry --title="$TARGET_TITLE" --text="Waiting for RPrompt auto-paste..." >"$TARGET_OUTPUT" &
 TARGET_PID=$!
 
 TARGET_WINDOW=""
@@ -94,7 +94,7 @@ xdotool key --clearmodifiers ctrl+shift+p
 sleep 1
 
 if ! kill -0 "$APP_PID" 2>/dev/null; then
-    fail "JamePrompt exited while processing the global hotkey"
+    fail "RPrompt exited while processing the global hotkey"
 fi
 
 xdotool key Return

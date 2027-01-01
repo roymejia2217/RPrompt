@@ -132,7 +132,7 @@ fn git_verbatim_cleanup_preserves_markdown_annotation_contents() {
         .expect("system clock must be after Unix epoch")
         .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "jameprompt-tag-annotation-{}-{unique}",
+        "rprompt-tag-annotation-{}-{unique}",
         std::process::id()
     ));
     std::fs::create_dir_all(&root).expect("temporary Git repository must be created");
@@ -153,7 +153,7 @@ fn git_verbatim_cleanup_preserves_markdown_annotation_contents() {
     };
 
     run(&["init", "-q"]);
-    run(&["config", "user.name", "JamePrompt Release Contract"]);
+    run(&["config", "user.name", "RPrompt Release Contract"]);
     run(&["config", "user.email", "release-contract@example.invalid"]);
     run(&["commit", "--allow-empty", "-q", "-m", "initial"]);
 
