@@ -1,5 +1,5 @@
 {
-  "name": "jameprompt-readme-policy",
+  "name": "rprompt-readme-policy",
   "private": true,
   "version": "0.0.0",
   "description": "Locked upstream tooling for README policy verification.",

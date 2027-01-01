@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate JamePrompt pull request descriptions without network access."""
+"""Validate RPrompt pull request descriptions without network access."""
 
 from __future__ import annotations
 
@@ -228,7 +228,7 @@ Release-Reason: This PR prepares the next beta validation candidate.
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate the required structure of a JamePrompt pull request description."
+        description="Validate the required structure of a RPrompt pull request description."
     )
     parser.add_argument("--body-file", type=Path)
     parser.add_argument("--self-test", action="store_true")

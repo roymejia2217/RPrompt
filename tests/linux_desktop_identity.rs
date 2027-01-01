@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-const DESKTOP_APP_ID: &str = "io.github.roymejia2217.JamePrompt";
+const DESKTOP_APP_ID: &str = "io.github.roymejia2217.RPrompt";
 
 fn repo_path(relative: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join(relative)
@@ -18,7 +18,7 @@ fn read_file(relative: &str) -> String {
 fn linux_packagers_install_a_portal_compatible_desktop_id() {
     let deb = read_file("packaging/linux/build-deb.sh");
     let arch = read_file("packaging/arch/PKGBUILD");
-    let rpm = read_file("packaging/rpm/jame-prompt.spec");
+    let rpm = read_file("packaging/rpm/rprompt.spec");
     let appimage = read_file("packaging/appimage/build-appimage.sh");
 
     for (name, content) in [
@@ -36,8 +36,8 @@ fn linux_packagers_install_a_portal_compatible_desktop_id() {
 
 #[test]
 fn executable_and_icon_names_remain_stable() {
-    let desktop = read_file("packaging/linux/jame-prompt.desktop");
-    assert!(desktop.contains("Exec=jame-prompt"));
-    assert!(desktop.contains("Icon=jame-prompt"));
-    assert!(desktop.contains("StartupWMClass=jame-prompt"));
+    let desktop = read_file("packaging/linux/rprompt.desktop");
+    assert!(desktop.contains("Exec=rprompt"));
+    assert!(desktop.contains("Icon=rprompt"));
+    assert!(desktop.contains("StartupWMClass=rprompt"));
 }

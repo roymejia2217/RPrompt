@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=JamePrompt
+Name=RPrompt
 Comment=Lightweight local prompt manager
-Exec=jame-prompt
-Icon=jame-prompt
+Exec=rprompt
+Icon=rprompt
 Terminal=false
 Categories=Utility;
 StartupNotify=true
-StartupWMClass=jame-prompt
+StartupWMClass=rprompt

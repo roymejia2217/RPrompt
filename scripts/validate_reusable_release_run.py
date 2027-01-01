@@ -39,7 +39,7 @@ def fetch_json(repository: str, path: str) -> dict[str, Any]:
     try:
         response = request_json(
             repository_url(repository, path),
-            user_agent="JamePrompt-reusable-release-provenance",
+            user_agent="RPrompt-reusable-release-provenance",
             token=github_token(required=True),
         )
     except GitHubApiError as error:

@@ -98,7 +98,7 @@ fn msi_builder_reuses_release_binary_without_rebuilding_product() {
         "--no-build",
         "--target",
         "--target-bin-dir",
-        "JamePrompt-$Version-x64.msi",
+        "RPrompt-$Version-x64.msi",
         "Test-Path",
         "MSI build did not produce",
     ] {
@@ -121,13 +121,13 @@ fn msi_validator_exercises_install_runtime_and_uninstall_lifecycle() {
         "/qn",
         "/norestart",
         "$env:ProgramFiles",
-        "JamePrompt",
-        "jame-prompt.exe",
+        "RPrompt",
+        "rprompt.exe",
         "scripts/validate_windows_runtime.ps1",
         "scripts/smoke/native-hotkey-windows.ps1",
         "Microsoft\\Windows\\CurrentVersion\\Uninstall",
-        "HKLM:\\SOFTWARE\\JamePrompt",
-        "HKCU:\\SOFTWARE\\JamePrompt",
+        "HKLM:\\SOFTWARE\\RPrompt",
+        "HKCU:\\SOFTWARE\\RPrompt",
         "Start Menu",
         "MSI install did not create user shortcut registry marker",
         "MSI uninstall left installed binary behind",
@@ -149,7 +149,7 @@ fn msi_builder_accepts_supported_release_profile_prereleases() {
     for required in [
         "$SupportedVersionPattern",
         "(?:alpha|beta)",
-        "JamePrompt-$Version-x64.msi",
+        "RPrompt-$Version-x64.msi",
     ] {
         assert!(
             builder.contains(required),
@@ -173,7 +173,7 @@ fn msi_builder_prerelease_support_remains_fail_closed() {
         "$InstallerVersion = $Matches['base']",
         "supported stable/alpha/beta SemVer package version",
         "\"--no-build\"",
-        "JamePrompt-$Version-x64.msi",
+        "RPrompt-$Version-x64.msi",
     ] {
         assert!(
             builder.contains(required),
@@ -205,7 +205,7 @@ fn protected_ci_resolves_msi_path_from_tracked_package_version() {
 
     for required in [
         "$version = (Select-String -Path Cargo.toml",
-        "JamePrompt-$version-x64.msi",
+        "RPrompt-$version-x64.msi",
     ] {
         assert!(
             windows.contains(required),
@@ -215,7 +215,7 @@ fn protected_ci_resolves_msi_path_from_tracked_package_version() {
     }
 
     assert!(
-        !windows.contains("JamePrompt-1.1.0-x64.msi"),
+        !windows.contains("RPrompt-1.1.0-x64.msi"),
         "Windows CI must not pin MSI validation to a historical stable version"
     );
 }
@@ -227,7 +227,7 @@ fn msi_builder_has_one_execution_path_and_numeric_product_version() {
     for required in [
         "$InstallerVersion = $Matches['base']",
         "\"--install-version\", $InstallerVersion",
-        "JamePrompt-$Version-x64.msi",
+        "RPrompt-$Version-x64.msi",
     ] {
         assert!(
             builder.contains(required),
@@ -341,7 +341,7 @@ fn prerelease_msi_distribution_policy_remains_stable_only() {
             .map(|index| &suffix[..index])
             .unwrap_or(suffix);
         assert!(
-            boundary.contains("if: env.JAMEPROMPT_IS_PRERELEASE != 'true'"),
+            boundary.contains("if: env.RPROMPT_IS_PRERELEASE != 'true'"),
             "prerelease policy must keep MSI step stable-only: {step}"
         );
     }

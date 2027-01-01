@@ -3,9 +3,9 @@ set -euo pipefail
 
 PACKAGE_PATH="${1:-}"
 CARGO_TOML="${2:-Cargo.toml}"
-EXPECTED_NAME="jame-prompt"
-EXPECTED_BINARY="usr/bin/jame-prompt"
-EXPECTED_DESKTOP="usr/share/applications/io.github.roymejia2217.JamePrompt.desktop"
+EXPECTED_NAME="rprompt"
+EXPECTED_BINARY="usr/bin/rprompt"
+EXPECTED_DESKTOP="usr/share/applications/io.github.roymejia2217.RPrompt.desktop"
 
 fail() {
     echo "Debian package validation failed: $1" >&2

@@ -70,7 +70,7 @@ pub(super) fn write_async(
     let deadline_cancel = cancel.clone();
     let deadline = glib::timeout_source_new(
         timeout,
-        Some("jameprompt-clipboard-transfer-timeout"),
+        Some("rprompt-clipboard-transfer-timeout"),
         glib::Priority::DEFAULT,
         move || {
             deadline_flag.store(true, Ordering::Relaxed);

@@ -1,6 +1,6 @@
 # Winget Packaging
 
-This directory contains the Windows Package Manager manifests for JamePrompt.
+This directory contains the Windows Package Manager manifests for RPrompt.
 GitHub Releases are the canonical binary source, and the MSI installer is the
 only Winget installer artifact.
 

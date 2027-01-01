@@ -111,14 +111,14 @@ def self_test() -> None:
         (source / "x86_64").mkdir(parents=True)
 
         fixtures = {
-            "JamePrompt-1.2.0-beta.3-x64-portable.zip": b"portable",
-            "jame-prompt-1.2.0-beta.3-x86_64.AppImage": b"appimage",
-            "jame-prompt-1.2.0beta.3-1-x86_64.pkg.tar.zst": b"arch",
-            "jame-prompt_1.2.0~beta.3_amd64.deb": b"deb",
+            "RPrompt-1.2.0-beta.3-x64-portable.zip": b"portable",
+            "rprompt-1.2.0-beta.3-x86_64.AppImage": b"appimage",
+            "rprompt-1.2.0beta.3-1-x86_64.pkg.tar.zst": b"arch",
+            "rprompt_1.2.0~beta.3_amd64.deb": b"deb",
         }
         for name, content in fixtures.items():
             (source / name).write_bytes(content)
-        (source / "x86_64" / "jame-prompt-1.2.0-0.1.beta.3.fc40.x86_64.rpm").write_bytes(
+        (source / "x86_64" / "rprompt-1.2.0-0.1.beta.3.fc40.x86_64.rpm").write_bytes(
             b"rpm"
         )
 
@@ -126,11 +126,11 @@ def self_test() -> None:
         names = [path.name for path in staged]
         assert names == sorted(
             [
-                "JamePrompt-1.2.0-beta.3-x64-portable.zip",
-                "jame-prompt-1.2.0-0.1.beta.3.fc40.x86_64.rpm",
-                "jame-prompt-1.2.0-beta.3-x86_64.AppImage",
-                "jame-prompt-1.2.0beta.3-1-x86_64.pkg.tar.zst",
-                "jame-prompt_1.2.0-beta.3_amd64.deb",
+                "RPrompt-1.2.0-beta.3-x64-portable.zip",
+                "rprompt-1.2.0-0.1.beta.3.fc40.x86_64.rpm",
+                "rprompt-1.2.0-beta.3-x86_64.AppImage",
+                "rprompt-1.2.0beta.3-1-x86_64.pkg.tar.zst",
+                "rprompt_1.2.0-beta.3_amd64.deb",
             ]
         )
         assert not any(path.parent != stage for path in staged)
@@ -142,12 +142,12 @@ def self_test() -> None:
         else:
             raise AssertionError("stable release without MSI was accepted")
 
-        (source / "JamePrompt-1.2.0-x64.msi").write_bytes(b"msi")
+        (source / "RPrompt-1.2.0-x64.msi").write_bytes(b"msi")
         stable_staged = stage_release_assets(source, stage, prerelease=False)
         assert len(stable_staged) == 6
-        (source / "JamePrompt-1.2.0-x64.msi").unlink()
+        (source / "RPrompt-1.2.0-x64.msi").unlink()
 
-        (source / "jame-prompt-debug-1.2.0beta.3-1-x86_64.pkg.tar.zst").write_bytes(
+        (source / "rprompt-debug-1.2.0beta.3-1-x86_64.pkg.tar.zst").write_bytes(
             b"debug"
         )
         try:
@@ -165,7 +165,7 @@ def self_test() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Flatten, normalize, and validate JamePrompt release artifacts."
+        description="Flatten, normalize, and validate RPrompt release artifacts."
     )
     parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("destination", nargs="?", type=Path)

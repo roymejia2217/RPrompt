@@ -129,15 +129,15 @@ fn wix_source_defines_production_windows_installer_contract() {
         &wix,
         &[
             "<Product",
-            "Name=\"JamePrompt\"",
+            "Name=\"RPrompt\"",
             "Manufacturer=\"Roy Mejia\"",
             "InstallScope=\"perMachine\"",
             "ProgramFiles64Folder",
             "Win64=\"yes\"",
             "ProgramMenuFolder",
             "ApplicationProgramsFolder",
-            "Name=\"JamePrompt\"",
-            "Target=\"[INSTALLFOLDER]jame-prompt.exe\"",
+            "Name=\"RPrompt\"",
+            "Target=\"[INSTALLFOLDER]rprompt.exe\"",
             "WorkingDirectory=\"INSTALLFOLDER\"",
             "Icon=\"AppIcon.ico\"",
             "<RemoveFolder",
@@ -194,15 +194,15 @@ fn wix_source_defines_production_windows_installer_contract() {
 #[test]
 fn winget_manifests_are_ready_for_msi_submission() {
     let version = latest_submitted_windows_package_version();
-    let base = format!("packaging/winget/manifests/r/RoyMejia/JamePrompt/{version}");
-    let version_manifest = read_file(&format!("{base}/RoyMejia.JamePrompt.yaml"));
-    let locale_manifest = read_file(&format!("{base}/RoyMejia.JamePrompt.locale.en-US.yaml"));
-    let installer_manifest = read_file(&format!("{base}/RoyMejia.JamePrompt.installer.yaml"));
+    let base = format!("packaging/winget/manifests/r/RoyMejia/RPrompt/{version}");
+    let version_manifest = read_file(&format!("{base}/RoyMejia.RPrompt.yaml"));
+    let locale_manifest = read_file(&format!("{base}/RoyMejia.RPrompt.locale.en-US.yaml"));
+    let installer_manifest = read_file(&format!("{base}/RoyMejia.RPrompt.installer.yaml"));
 
     assert_contains_all(
         &version_manifest,
         &[
-            "PackageIdentifier: RoyMejia.JamePrompt",
+            "PackageIdentifier: RoyMejia.RPrompt",
             &format!("PackageVersion: {version}"),
             "DefaultLocale: en-US",
             "ManifestType: version",
@@ -211,13 +211,13 @@ fn winget_manifests_are_ready_for_msi_submission() {
     assert_contains_all(
         &locale_manifest,
         &[
-            "PackageIdentifier: RoyMejia.JamePrompt",
+            "PackageIdentifier: RoyMejia.RPrompt",
             &format!("PackageVersion: {version}"),
             "Publisher: Roy Mejia",
-            "PackageName: JamePrompt",
-            "PackageUrl: https://github.com/roymejia2217/JamePrompt",
+            "PackageName: RPrompt",
+            "PackageUrl: https://github.com/roymejia2217/RPrompt",
             "License: MIT",
-            "LicenseUrl: https://github.com/roymejia2217/JamePrompt/blob/main/LICENSE",
+            "LicenseUrl: https://github.com/roymejia2217/RPrompt/blob/main/LICENSE",
             "ShortDescription: Lightweight and minimal local prompt manager",
             "ManifestType: defaultLocale",
         ],
@@ -225,7 +225,7 @@ fn winget_manifests_are_ready_for_msi_submission() {
     assert_contains_all(
         &installer_manifest,
         &[
-            "PackageIdentifier: RoyMejia.JamePrompt",
+            "PackageIdentifier: RoyMejia.RPrompt",
             &format!("PackageVersion: {version}"),
             "InstallerType: msi",
             "Scope: machine",
@@ -233,11 +233,11 @@ fn winget_manifests_are_ready_for_msi_submission() {
             "- silent",
             "UpgradeBehavior: install",
             &format!(
-                "InstallerUrl: https://github.com/roymejia2217/JamePrompt/releases/download/v{version}/JamePrompt-{version}-x64.msi"
+                "InstallerUrl: https://github.com/roymejia2217/RPrompt/releases/download/v{version}/RPrompt-{version}-x64.msi"
             ),
             "InstallerSha256: 740798A2A471DA3F689C42F0BC160685D6B5742CDBDF2D612C5B1049DA67F9B8",
             "AppsAndFeaturesEntries:",
-            "DisplayName: JamePrompt",
+            "DisplayName: RPrompt",
             "Publisher: Roy Mejia",
             "ManifestType: installer",
         ],
@@ -247,32 +247,32 @@ fn winget_manifests_are_ready_for_msi_submission() {
 #[test]
 fn chocolatey_package_metadata_uses_official_release_msi() {
     let version = latest_submitted_windows_package_version();
-    let nuspec = read_file("packaging/chocolatey/jame-prompt.nuspec");
+    let nuspec = read_file("packaging/chocolatey/rprompt.nuspec");
     let install = read_file("packaging/chocolatey/tools/chocolateyInstall.ps1");
     let uninstall = read_file("packaging/chocolatey/tools/chocolateyUninstall.ps1");
 
     assert_contains_all(
         &nuspec,
         &[
-            "<id>jame-prompt</id>",
+            "<id>rprompt</id>",
             &format!("<version>{version}</version>"),
-            "<title>JamePrompt</title>",
+            "<title>RPrompt</title>",
             "<authors>Roy Mejia</authors>",
-            "<projectUrl>https://github.com/roymejia2217/JamePrompt</projectUrl>",
-            "<licenseUrl>https://github.com/roymejia2217/JamePrompt/blob/main/LICENSE</licenseUrl>",
-            "<packageSourceUrl>https://github.com/roymejia2217/JamePrompt/tree/main/packaging/chocolatey</packageSourceUrl>",
-            "<tags>jame-prompt prompt-manager prompts ai productivity local sqlite hotkeys</tags>",
+            "<projectUrl>https://github.com/roymejia2217/RPrompt</projectUrl>",
+            "<licenseUrl>https://github.com/roymejia2217/RPrompt/blob/main/LICENSE</licenseUrl>",
+            "<packageSourceUrl>https://github.com/roymejia2217/RPrompt/tree/main/packaging/chocolatey</packageSourceUrl>",
+            "<tags>rprompt prompt-manager prompts ai productivity local sqlite hotkeys</tags>",
         ],
     );
     assert_contains_all(
         &install,
         &[
-            "$packageName = 'jame-prompt'",
-            "$softwareName = 'JamePrompt*'",
+            "$packageName = 'rprompt'",
+            "$softwareName = 'RPrompt*'",
             "$installerType = 'msi'",
             "$silentArgs = '/qn /norestart'",
             &format!(
-                "$url64 = 'https://github.com/roymejia2217/JamePrompt/releases/download/v{version}/JamePrompt-{version}-x64.msi'"
+                "$url64 = 'https://github.com/roymejia2217/RPrompt/releases/download/v{version}/RPrompt-{version}-x64.msi'"
             ),
             "$checksum64 = '740798A2A471DA3F689C42F0BC160685D6B5742CDBDF2D612C5B1049DA67F9B8'",
             "$checksumType64 = 'sha256'",
@@ -282,8 +282,8 @@ fn chocolatey_package_metadata_uses_official_release_msi() {
     assert_contains_all(
         &uninstall,
         &[
-            "$packageName = 'jame-prompt'",
-            "$softwareName = 'JamePrompt*'",
+            "$packageName = 'rprompt'",
+            "$softwareName = 'RPrompt*'",
             "$installerType = 'msi'",
             "$silentArgs = '/qn /norestart'",
             "Get-UninstallRegistryKey",
@@ -322,13 +322,13 @@ fn windows_distribution_docs_capture_submission_and_release_contract() {
             "GitHub Releases are the canonical binary source",
             "Winget",
             "Chocolatey",
-            "JamePrompt-1.1.0-x64.msi",
-            "JamePrompt-1.1.0-x64-portable.zip",
+            "RPrompt-1.1.0-x64.msi",
+            "RPrompt-1.1.0-x64-portable.zip",
             "SHA256SUMS",
             "winget validate",
             "Windows Sandbox",
             "choco pack",
-            "choco install jame-prompt",
+            "choco install rprompt",
             "Do not announce Winget or Chocolatey availability until the package has been accepted by the target repository.",
             "replace the checksum only after the MSI is published",
         ],
@@ -352,7 +352,7 @@ fn release_workflow_publishes_checksums_with_artifacts() {
 fn linux_native_packages_declare_xkbcommon_x11_runtime_dependency() {
     let deb = read_file("packaging/linux/build-deb.sh");
     let arch = read_file("packaging/arch/PKGBUILD");
-    let rpm = read_file("packaging/rpm/jame-prompt.spec");
+    let rpm = read_file("packaging/rpm/rprompt.spec");
     let docs = read_file("packaging/linux/README.md");
     let readme = read_file("README.md");
 
@@ -407,7 +407,7 @@ fn windows_distribution_docs_capture_uipi_auto_paste_boundary() {
             "User Interface Privilege Isolation (UIPI)",
             "equal or lower integrity level",
             "elevated",
-            "Run JamePrompt at the same integrity level",
+            "Run RPrompt at the same integrity level",
         ],
     );
 }

@@ -32,14 +32,14 @@ use launch::{
     should_run_native_hotkey_smoke_from_args, should_run_ui_smoke_from_args, should_start_minimized,
 };
 use perf::measure;
-use ui::{JamePromptApp, Message};
+use ui::{Message, RPromptApp};
 use window_lifecycle::WindowLifecycleAction;
 
-fn title_application(app: &JamePromptApp, _window_id: window::Id) -> String {
+fn title_application(app: &RPromptApp, _window_id: window::Id) -> String {
     app.title()
 }
 
-fn update_application(app: &mut JamePromptApp, message: Message) -> Task<Message> {
+fn update_application(app: &mut RPromptApp, message: Message) -> Task<Message> {
     match window_lifecycle::classify(&message) {
         WindowLifecycleAction::Delegate => app.update(message),
         WindowLifecycleAction::Close(_id) if app.is_smoke_mode() => app.update(message),
@@ -61,15 +61,15 @@ fn update_application(app: &mut JamePromptApp, message: Message) -> Task<Message
     }
 }
 
-fn view_application(app: &JamePromptApp, _window_id: window::Id) -> Element<'_, Message> {
+fn view_application(app: &RPromptApp, _window_id: window::Id) -> Element<'_, Message> {
     app.view()
 }
 
-fn theme_application(app: &JamePromptApp, _window_id: window::Id) -> Theme {
+fn theme_application(app: &RPromptApp, _window_id: window::Id) -> Theme {
     app.theme()
 }
 
-fn initial_window_task(app: &mut JamePromptApp, start_minimized: bool) -> Task<Message> {
+fn initial_window_task(app: &mut RPromptApp, start_minimized: bool) -> Task<Message> {
     if start_minimized || !app.begin_window_open() {
         Task::none()
     } else {
@@ -106,9 +106,9 @@ fn main() -> iced::Result {
         move || {
             measure("startup.app_state", || {
                 let (mut app, startup_task) = if native_hotkey_smoke {
-                    JamePromptApp::new_native_hotkey_smoke(start_minimized)
+                    RPromptApp::new_native_hotkey_smoke(start_minimized)
                 } else {
-                    JamePromptApp::new_with_hidden_start(start_minimized, ui_smoke)
+                    RPromptApp::new_with_hidden_start(start_minimized, ui_smoke)
                 };
                 let window_task = initial_window_task(&mut app, start_minimized);
                 (app, Task::batch([startup_task, window_task]))
@@ -120,7 +120,7 @@ fn main() -> iced::Result {
     .title(title_application)
     .theme(theme_application)
     .font(icon::FONT)
-    .subscription(JamePromptApp::subscription)
+    .subscription(RPromptApp::subscription)
     .run()
 }
 
@@ -136,7 +136,7 @@ mod tests {
     #[test]
     fn should_start_minimized_from_args_returns_true_for_start_minimized() {
         let args = [
-            OsString::from("jame-prompt"),
+            OsString::from("rprompt"),
             OsString::from("--start-minimized"),
         ];
 
@@ -145,45 +145,42 @@ mod tests {
 
     #[test]
     fn should_start_minimized_from_args_returns_false_without_start_minimized() {
-        let args = [OsString::from("jame-prompt")];
+        let args = [OsString::from("rprompt")];
 
         assert!(!should_start_minimized_from_args(args));
     }
 
     #[test]
     fn should_start_minimized_from_args_ignores_unknown_args() {
-        let args = [OsString::from("jame-prompt"), OsString::from("--unknown")];
+        let args = [OsString::from("rprompt"), OsString::from("--unknown")];
 
         assert!(!should_start_minimized_from_args(args));
     }
 
     #[test]
     fn should_run_perf_smoke_from_args_returns_true_for_perf_smoke() {
-        let args = [
-            OsString::from("jame-prompt"),
-            OsString::from("--perf-smoke"),
-        ];
+        let args = [OsString::from("rprompt"), OsString::from("--perf-smoke")];
 
         assert!(should_run_perf_smoke_from_args(args));
     }
 
     #[test]
     fn should_run_perf_smoke_from_args_returns_false_without_perf_smoke() {
-        let args = [OsString::from("jame-prompt")];
+        let args = [OsString::from("rprompt")];
 
         assert!(!should_run_perf_smoke_from_args(args));
     }
 
     #[test]
     fn should_run_ui_smoke_from_args_returns_true_for_ui_smoke() {
-        let args = [OsString::from("jame-prompt"), OsString::from("--ui-smoke")];
+        let args = [OsString::from("rprompt"), OsString::from("--ui-smoke")];
 
         assert!(should_run_ui_smoke_from_args(args));
     }
 
     #[test]
     fn should_run_ui_smoke_from_args_returns_false_without_ui_smoke() {
-        let args = [OsString::from("jame-prompt")];
+        let args = [OsString::from("rprompt")];
 
         assert!(!should_run_ui_smoke_from_args(args));
     }
@@ -191,7 +188,7 @@ mod tests {
     #[test]
     fn should_run_native_hotkey_smoke_from_args_returns_true_for_native_hotkey_smoke() {
         let args = [
-            OsString::from("jame-prompt"),
+            OsString::from("rprompt"),
             OsString::from("--native-hotkey-smoke"),
         ];
 
@@ -200,7 +197,7 @@ mod tests {
 
     #[test]
     fn should_run_native_hotkey_smoke_from_args_returns_false_without_native_hotkey_smoke() {
-        let args = [OsString::from("jame-prompt")];
+        let args = [OsString::from("rprompt")];
 
         assert!(!should_run_native_hotkey_smoke_from_args(args));
     }

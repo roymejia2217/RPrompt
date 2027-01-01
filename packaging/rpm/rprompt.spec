@@ -1,16 +1,16 @@
-Name:           jame-prompt
+Name:           rprompt
 Version:        1.2.0
 Release:        0.1.beta.10%{?dist}
-Summary:        JamePrompt lightweight local prompt manager
+Summary:        RPrompt lightweight local prompt manager
 
 License:        MIT
-URL:            https://github.com/roymejia2217/JamePrompt
+URL:            https://github.com/roymejia2217/RPrompt
 Source0:        %{name}-%{version}.tar.gz
 
 # Fedora's automatic debugsource generation can produce an empty
 # debugsourcefiles.list for this Rust GUI package in containerized builds.
 %global debug_package %{nil}
-%global desktop_app_id io.github.roymejia2217.JamePrompt
+%global desktop_app_id io.github.roymejia2217.RPrompt
 
 BuildRequires:  cargo
 BuildRequires:  rust
@@ -36,7 +36,7 @@ Requires:       hicolor-icon-theme
 Requires:       xdg-desktop-portal
 
 %description
-JamePrompt is a lightweight local prompt manager with SQLite storage, global
+RPrompt is a lightweight local prompt manager with SQLite storage, global
 hotkeys, clipboard integration, paste simulation, Linux system tray support,
 and autostart integration.
 
@@ -44,19 +44,19 @@ and autostart integration.
 %autosetup
 
 %build
-if [ "${JAME_PROMPT_REUSE_RELEASE_BUILD:-0}" != "1" ]; then
+if [ "${R_PROMPT_REUSE_RELEASE_BUILD:-0}" != "1" ]; then
   cargo build --release --locked
 fi
 
 %check
 cargo test --release --locked --bin %{name}
-desktop-file-validate packaging/linux/jame-prompt.desktop
+desktop-file-validate packaging/linux/rprompt.desktop
 
 %install
 install -Dm755 "${CARGO_TARGET_DIR:-target}/release/%{name}" %{buildroot}%{_bindir}/%{name}
-install -Dm644 packaging/linux/jame-prompt.desktop \
+install -Dm644 packaging/linux/rprompt.desktop \
   %{buildroot}%{_datadir}/applications/%{desktop_app_id}.desktop
-install -Dm644 packaging/linux/jame-prompt.1 %{buildroot}%{_mandir}/man1/%{name}.1
+install -Dm644 packaging/linux/rprompt.1 %{buildroot}%{_mandir}/man1/%{name}.1
 install -Dm644 LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
 install -Dm644 packaging/linux/copyright %{buildroot}%{_docdir}/%{name}/copyright
 
@@ -68,10 +68,10 @@ done
 %files
 %license %{_licensedir}/%{name}/LICENSE
 %doc %{_docdir}/%{name}/copyright
-%{_bindir}/jame-prompt
+%{_bindir}/rprompt
 %{_datadir}/applications/%{desktop_app_id}.desktop
-%{_datadir}/icons/hicolor/*/apps/jame-prompt.png
-%{_mandir}/man1/jame-prompt.1*
+%{_datadir}/icons/hicolor/*/apps/rprompt.png
+%{_mandir}/man1/rprompt.1*
 
 %changelog
 * Mon May 11 2026 Roy Mejia <roymejia2217@gmail.com> - 1.1.0-1

@@ -266,7 +266,7 @@ fn ui_density_for_width(width: f32) -> UiDensity {
     }
 }
 
-pub struct JamePromptApp {
+pub struct RPromptApp {
     db: Database,
     all_prompts: Vec<Prompt>,
     prompts: Vec<Prompt>,
@@ -309,7 +309,7 @@ struct ImportReviewControls {
     show_replace_warning: bool,
 }
 
-impl Default for JamePromptApp {
+impl Default for RPromptApp {
     fn default() -> Self {
         let (db, startup_warning) = perf::measure("startup.database_open", || {
             Self::open_database(&get_db_path())
@@ -398,7 +398,7 @@ impl Default for JamePromptApp {
 }
 
 #[cfg(test)]
-impl JamePromptApp {
+impl RPromptApp {
     pub(crate) fn with_database(db: Database) -> Self {
         let all_prompts = perf::measure("startup.test_prompt_load", || {
             db.get_all("").unwrap_or_default()
@@ -441,7 +441,7 @@ impl JamePromptApp {
     }
 }
 
-impl JamePromptApp {
+impl RPromptApp {
     fn open_database(path: &Path) -> (Database, Option<String>) {
         match Database::new(path) {
             Ok(db) => (db, None),
@@ -542,10 +542,10 @@ impl JamePromptApp {
                 "Confirm this action to continue.".to_string()
             }
             (MessageKey::WindowHiddenToTray, NotificationContext::None) => {
-                "JamePrompt is still running in the system tray".to_string()
+                "RPrompt is still running in the system tray".to_string()
             }
             (MessageKey::WindowRestored, NotificationContext::None) => {
-                "JamePrompt restored".to_string()
+                "RPrompt restored".to_string()
             }
             (MessageKey::WindowRestoreFailed, NotificationContext::None) => {
                 "Could not restore the application window. Try again.".to_string()
@@ -903,7 +903,7 @@ fn normalized_json_path(mut path: PathBuf) -> PathBuf {
 
 async fn export_prompts_to_json_file(prompts: Vec<Prompt>) -> Result<PathBuf, String> {
     let Some(handle) = rfd::AsyncFileDialog::new()
-        .add_filter("JamePrompt backup", &[PROMPT_BACKUP_FILE_EXTENSION])
+        .add_filter("RPrompt backup", &[PROMPT_BACKUP_FILE_EXTENSION])
         .set_file_name(PROMPT_BACKUP_DEFAULT_FILE_NAME)
         .save_file()
         .await
@@ -920,7 +920,7 @@ async fn export_prompts_to_json_file(prompts: Vec<Prompt>) -> Result<PathBuf, St
 
 async fn import_prompts_from_json_file() -> Result<PromptBackup, String> {
     let Some(handle) = rfd::AsyncFileDialog::new()
-        .add_filter("JamePrompt backup", &[PROMPT_BACKUP_FILE_EXTENSION])
+        .add_filter("RPrompt backup", &[PROMPT_BACKUP_FILE_EXTENSION])
         .pick_file()
         .await
     else {
@@ -981,7 +981,7 @@ fn should_exit_on_close_request(smoke_mode: bool) -> bool {
 fn smoke_duration_from_env() -> Duration {
     const DEFAULT_SMOKE_DURATION_MS: u64 = 15_000;
 
-    let duration_ms = std::env::var("JAME_PROMPT_UI_SMOKE_DURATION_MS")
+    let duration_ms = std::env::var("R_PROMPT_UI_SMOKE_DURATION_MS")
         .ok()
         .and_then(|value| value.parse::<u64>().ok())
         .unwrap_or(DEFAULT_SMOKE_DURATION_MS);
@@ -991,10 +991,10 @@ fn smoke_duration_from_env() -> Duration {
 
 const NATIVE_HOTKEY_SMOKE_ID: &str = "11111111-1111-4111-8111-111111111111";
 const NATIVE_HOTKEY_SMOKE_NAME: &str = "Native hotkey smoke";
-const NATIVE_HOTKEY_SMOKE_CONTENT: &str = "JamePrompt native smoke ñ 123";
+const NATIVE_HOTKEY_SMOKE_CONTENT: &str = "RPrompt native smoke ñ 123";
 const NATIVE_HOTKEY_SMOKE_HOTKEY: &str = "Ctrl+Shift+P";
 
-impl JamePromptApp {
+impl RPromptApp {
     #[cfg(test)]
     pub fn new() -> (Self, Task<Message>) {
         Self::new_with_hidden_start(false, false)
@@ -2619,7 +2619,7 @@ impl JamePromptApp {
     }
 }
 
-impl Drop for JamePromptApp {
+impl Drop for RPromptApp {
     fn drop(&mut self) {
         let _ = perf::flush_global();
     }
@@ -2855,7 +2855,7 @@ mod tests {
 
     #[test]
     fn native_clipboard_verification_requires_exact_prompt_content() {
-        let expected = "JamePrompt test ñ 😀\nsecond line";
+        let expected = "RPrompt test ñ 😀\nsecond line";
 
         assert!(clipboard_matches_expected_prompt(expected, Some(expected)));
         assert!(!clipboard_matches_expected_prompt(
@@ -3015,7 +3015,7 @@ mod tests {
 
     #[test]
     fn repro_theme_dark_maps_to_builtin_dark() {
-        let mut app = JamePromptApp::default();
+        let mut app = RPromptApp::default();
         app.settings.theme = "Dark".to_string();
         assert_eq!(
             app.theme(),
@@ -3026,7 +3026,7 @@ mod tests {
 
     #[test]
     fn repro_theme_light_maps_to_builtin_light() {
-        let mut app = JamePromptApp::default();
+        let mut app = RPromptApp::default();
         app.settings.theme = "Light".to_string();
         assert_eq!(
             app.theme(),
@@ -3037,7 +3037,7 @@ mod tests {
 
     #[test]
     fn test_title_omits_version_suffix() {
-        let app = JamePromptApp::with_database(Database::in_memory().expect("In-memory DB failed"));
+        let app = RPromptApp::with_database(Database::in_memory().expect("In-memory DB failed"));
 
         assert_eq!(app.title(), APP_NAME);
     }
@@ -3205,7 +3205,7 @@ mod tests {
 
     #[test]
     fn test_default_app_width_starts_regular() {
-        let app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let app = RPromptApp::with_database(Database::in_memory().unwrap());
 
         assert_eq!(app.content_width, crate::config::WINDOW_INITIAL_WIDTH);
         assert_eq!(app.current_density(), UiDensity::Regular);
@@ -3213,7 +3213,7 @@ mod tests {
 
     #[test]
     fn test_window_resized_updates_content_width() {
-        let mut app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let mut app = RPromptApp::with_database(Database::in_memory().unwrap());
 
         let _ = app.update(Message::WindowResized(iced::Size::new(
             COMPACT_LAYOUT_WIDTH_THRESHOLD - 1.0,
@@ -3440,7 +3440,7 @@ mod tests {
     #[test]
     fn test_form_save_rejects_invalid_hotkey() {
         let db = Database::in_memory().expect("Failed to create in-memory database");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
 
         app.new_form = Some(NewPromptForm {
             name: "Security".to_string(),
@@ -3471,7 +3471,7 @@ mod tests {
     #[test]
     fn form_save_shows_missing_name_and_content_next_to_each_field() {
         let db = Database::in_memory().expect("Failed to create in-memory database");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         app.new_form = Some(NewPromptForm::default());
 
         let _ = app.update(Message::FormSave);
@@ -3491,7 +3491,7 @@ mod tests {
     #[test]
     fn test_open_database_falls_back_to_memory_when_path_is_invalid() {
         let bad_path = Path::new("/this/path/should/not/exist/prompts.db");
-        let (db, warning) = JamePromptApp::open_database(bad_path);
+        let (db, warning) = RPromptApp::open_database(bad_path);
 
         assert!(
             warning.is_some(),
@@ -3513,7 +3513,7 @@ mod tests {
         let db_path = dir.path().join("corrupt.db");
         fs::write(&db_path, b"corrupt sqlite data").expect("Failed to write corrupt db");
 
-        let (db, warning) = JamePromptApp::open_database(&db_path);
+        let (db, warning) = RPromptApp::open_database(&db_path);
 
         assert!(
             warning.is_some(),
@@ -3732,13 +3732,13 @@ mod tests {
     // Group J: Info modal state
     #[test]
     fn test_show_info_defaults_to_false() {
-        let app = JamePromptApp::default();
+        let app = RPromptApp::default();
         assert!(!app.show_info, "show_info should default to false");
     }
 
     #[test]
     fn test_info_pressed_opens_info_modal() {
-        let (mut app, _) = JamePromptApp::new();
+        let (mut app, _) = RPromptApp::new();
         let _ = app.update(Message::InfoPressed);
         assert!(app.show_info, "InfoPressed should set show_info to true");
         assert!(
@@ -3749,7 +3749,7 @@ mod tests {
 
     #[test]
     fn test_info_dismissed_closes_info_modal() {
-        let (mut app, _) = JamePromptApp::new();
+        let (mut app, _) = RPromptApp::new();
         app.show_info = true;
         let _ = app.update(Message::InfoDismissed);
         assert!(
@@ -3760,7 +3760,7 @@ mod tests {
 
     #[test]
     fn test_settings_pressed_closes_info_modal() {
-        let (mut app, _) = JamePromptApp::new();
+        let (mut app, _) = RPromptApp::new();
         app.show_info = true;
         let _ = app.update(Message::SettingsPressed);
         assert!(!app.show_info, "SettingsPressed should close info modal");
@@ -3772,7 +3772,7 @@ mod tests {
 
     #[test]
     fn test_settings_autostart_toggled_updates_state() {
-        let (mut app, _) = JamePromptApp::new();
+        let (mut app, _) = RPromptApp::new();
         let _ = app.update(Message::SettingsAutostartToggled(true));
         assert!(
             app.settings.autostart_enabled,
@@ -3803,7 +3803,7 @@ mod tests {
                 use_count: 0,
             })
             .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
 
         let _ = app.update(Message::DeletePressed(id.clone()));
 
@@ -3828,7 +3828,7 @@ mod tests {
                 use_count: 0,
             })
             .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
 
         let _ = app.update(Message::DeletePressed(id));
         let _ = app.update(Message::DeleteCancelPressed);
@@ -3861,7 +3861,7 @@ mod tests {
                 use_count: 0,
             })
             .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         app.selected_id = Some(id.clone());
 
         let _ = app.update(Message::FavoriteToggled(id.clone(), true));
@@ -3906,7 +3906,7 @@ mod tests {
         })
         .expect("Insert should succeed");
 
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         let _ = app.update(Message::SearchChanged("alpha".to_string()));
 
         assert_eq!(app.prompts.len(), 1);
@@ -3931,7 +3931,7 @@ mod tests {
         })
         .expect("Insert should succeed");
 
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         let _ = app.update(Message::SearchChanged("mixed".to_string()));
 
         assert_eq!(app.prompts.len(), 1);
@@ -3968,7 +3968,7 @@ mod tests {
         })
         .expect("Insert should succeed");
 
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         let _ = app.update(Message::PromptSortChanged(PromptSort::MostUsed));
 
         assert_eq!(app.prompts.len(), 2);
@@ -3993,7 +3993,7 @@ mod tests {
                 use_count: 0,
             })
             .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
 
         let _ = app.update(Message::CopyPressed(id.clone(), "Copy me".to_string()));
 
@@ -4012,7 +4012,7 @@ mod tests {
 
     #[test]
     fn window_lifecycle_coalesces_repeated_open_requests() {
-        let mut app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let mut app = RPromptApp::with_database(Database::in_memory().unwrap());
         assert!(app.begin_window_open());
         assert!(!app.begin_window_open());
 
@@ -4026,7 +4026,7 @@ mod tests {
 
     #[test]
     fn closing_stale_window_does_not_clear_current_window() {
-        let mut app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let mut app = RPromptApp::with_database(Database::in_memory().unwrap());
         let current = iced::window::Id::unique();
         let stale = iced::window::Id::unique();
         app.record_window_opened(current);
@@ -4039,7 +4039,7 @@ mod tests {
 
     #[test]
     fn smoke_mode_disables_tray_integration() {
-        let (app, _task) = JamePromptApp::new_with_hidden_start(false, true);
+        let (app, _task) = RPromptApp::new_with_hidden_start(false, true);
 
         assert!(app.smoke_mode);
         assert!(app.smoke_deadline.is_some());
@@ -4050,7 +4050,7 @@ mod tests {
 
     #[test]
     fn left_prompt_list_empty_state_matches_detail_placeholder_on_initial_state() {
-        let app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let app = RPromptApp::with_database(Database::in_memory().unwrap());
 
         assert_eq!(
             app.prompt_list_empty_message(),
@@ -4060,7 +4060,7 @@ mod tests {
 
     #[test]
     fn detail_empty_state_invites_creation_when_no_prompts_exist() {
-        let app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let app = RPromptApp::with_database(Database::in_memory().unwrap());
 
         assert_eq!(
             app.prompt_detail_empty_message(),
@@ -4084,7 +4084,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         app.selected_id = None;
 
         assert_eq!(
@@ -4109,7 +4109,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         let _ = app.update(Message::SearchChanged("missing".to_string()));
 
         assert_eq!(
@@ -4120,7 +4120,7 @@ mod tests {
 
     #[test]
     fn import_review_hides_replace_and_duplicate_controls_for_empty_database() {
-        let app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let app = RPromptApp::with_database(Database::in_memory().unwrap());
         let controls = app.import_review_controls(&PromptImportPreview {
             imported_count: 1,
             duplicate_names: Vec::new(),
@@ -4148,7 +4148,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let app = JamePromptApp::with_database(db);
+        let app = RPromptApp::with_database(db);
         let controls = app.import_review_controls(&PromptImportPreview {
             imported_count: 1,
             duplicate_names: Vec::new(),
@@ -4176,7 +4176,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         let preview = PromptImportPreview {
             imported_count: 1,
             duplicate_names: vec!["Existing".to_string()],
@@ -4197,7 +4197,7 @@ mod tests {
 
     #[test]
     fn replace_all_import_mode_is_ignored_when_database_is_empty() {
-        let mut app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let mut app = RPromptApp::with_database(Database::in_memory().unwrap());
 
         let _ = app.update(Message::ImportModeSelected(ImportMode::ReplaceAll));
 
@@ -4221,7 +4221,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         app.pending_import_backup = Some(PromptBackup::new(
             "1.1.0",
             vec![Prompt {
@@ -4265,7 +4265,7 @@ mod tests {
             use_count: 0,
         })
         .expect("Insert should succeed");
-        let mut app = JamePromptApp::with_database(db);
+        let mut app = RPromptApp::with_database(db);
         app.pending_import_backup = Some(PromptBackup::new(
             "1.1.0",
             vec![Prompt {
@@ -4299,7 +4299,7 @@ mod tests {
 
     #[test]
     fn paste_permission_warning_survives_search_and_can_be_dismissed() {
-        let mut app = JamePromptApp::with_database(Database::in_memory().unwrap());
+        let mut app = RPromptApp::with_database(Database::in_memory().unwrap());
         app.show_notification(NotificationEvent::PastePermissionDenied);
         let warning = app
             .notifications

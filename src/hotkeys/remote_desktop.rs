@@ -92,7 +92,7 @@ fn schedule_offer_timeout(
 ) {
     let source = glib::timeout_source_new(
         timeout,
-        Some("jameprompt-clipboard-offer-timeout"),
+        Some("rprompt-clipboard-offer-timeout"),
         glib::Priority::DEFAULT,
         move || {
             let _ = timeout_tx.send((session.clone(), generation));
@@ -273,7 +273,7 @@ pub(super) fn paste_to_active_window(content: String) -> bool {
 fn start_worker() -> Option<mpsc::Sender<WorkerCommand>> {
     let (tx, rx) = mpsc::channel();
     thread::Builder::new()
-        .name("jameprompt-wayland-paste".into())
+        .name("rprompt-wayland-paste".into())
         .spawn(move || remote_desktop_worker(rx))
         .ok()?;
     Some(tx)

@@ -21,7 +21,7 @@ mod tests {
 
     #[test]
     fn worker_connections_are_independently_owned() {
-        const CHILD: &str = "JAME_PROMPT_TEST_PRIVATE_BUS";
+        const CHILD: &str = "R_PROMPT_TEST_PRIVATE_BUS";
         if std::env::var_os(CHILD).is_none() {
             let output = std::process::Command::new("dbus-run-session")
                 .arg("--")

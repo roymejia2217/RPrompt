@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate release tags before JamePrompt packages are built or published."""
+"""Validate release tags before RPrompt packages are built or published."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ RELEASE_SOURCE_FILES = (
     "Cargo.toml",
     "Cargo.lock",
     "packaging/arch/PKGBUILD",
-    "packaging/rpm/jame-prompt.spec",
+    "packaging/rpm/rprompt.spec",
 )
 
 
@@ -294,7 +294,7 @@ def self_test() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate JamePrompt alpha, beta, and stable release tags."
+        description="Validate RPrompt alpha, beta, and stable release tags."
     )
     parser.add_argument(
         "--tag",

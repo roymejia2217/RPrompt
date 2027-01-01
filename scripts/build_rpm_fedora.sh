@@ -61,7 +61,7 @@ fi
 
 echo "Using rustc $RUST_VERSION and cargo $CARGO_VERSION from Fedora packages"
 
-RPM_VERSION="$(awk '/^Version:[[:space:]]*/ { print $2; exit }' packaging/rpm/jame-prompt.spec)"
+RPM_VERSION="$(awk '/^Version:[[:space:]]*/ { print $2; exit }' packaging/rpm/rprompt.spec)"
 if [[ -z "$RPM_VERSION" ]]; then
     echo "Unable to read RPM version" >&2
     exit 1
@@ -70,18 +70,18 @@ fi
 RPM_TOPDIR="$PWD/target/rpmbuild"
 mkdir -p "$RPM_TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 
-if [[ -n "${JAME_PROMPT_RPM_CARGO_TARGET_DIR:-}" ]]; then
-    mkdir -p "$JAME_PROMPT_RPM_CARGO_TARGET_DIR"
-    export CARGO_TARGET_DIR="$JAME_PROMPT_RPM_CARGO_TARGET_DIR"
+if [[ -n "${R_PROMPT_RPM_CARGO_TARGET_DIR:-}" ]]; then
+    mkdir -p "$R_PROMPT_RPM_CARGO_TARGET_DIR"
+    export CARGO_TARGET_DIR="$R_PROMPT_RPM_CARGO_TARGET_DIR"
 fi
 
-tar -czf "$RPM_TOPDIR/SOURCES/jame-prompt-${RPM_VERSION}.tar.gz" \
+tar -czf "$RPM_TOPDIR/SOURCES/rprompt-${RPM_VERSION}.tar.gz" \
     --exclude="./target" \
     --exclude="./.git" \
-    --transform="s#^\./#jame-prompt-${RPM_VERSION}/#" \
+    --transform="s#^\./#rprompt-${RPM_VERSION}/#" \
     -C "$PWD" .
 
 rpmbuild \
     --define "_topdir $RPM_TOPDIR" \
     --define "_sourcedir $RPM_TOPDIR/SOURCES" \
-    -ba packaging/rpm/jame-prompt.spec
+    -ba packaging/rpm/rprompt.spec

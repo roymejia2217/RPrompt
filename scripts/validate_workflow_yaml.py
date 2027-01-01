@@ -35,7 +35,7 @@ def validate_workflow(path: Path) -> None:
 
 
 def run_self_test() -> None:
-    with tempfile.TemporaryDirectory(prefix="jameprompt-workflow-yaml-") as temp:
+    with tempfile.TemporaryDirectory(prefix="rprompt-workflow-yaml-") as temp:
         root = Path(temp)
         valid = root / "valid.yml"
         invalid = root / "invalid.yml"

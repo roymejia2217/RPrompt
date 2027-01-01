@@ -3,9 +3,9 @@ set -euo pipefail
 
 PACKAGE_PATH="${1:-}"
 PKGBUILD_PATH="${2:-packaging/arch/PKGBUILD}"
-EXPECTED_NAME="jame-prompt"
+EXPECTED_NAME="rprompt"
 EXPECTED_ARCH="x86_64"
-EXPECTED_BINARY="usr/bin/jame-prompt"
+EXPECTED_BINARY="usr/bin/rprompt"
 
 fail() {
     echo "Arch package validation failed: $1" >&2

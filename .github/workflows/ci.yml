@@ -125,8 +125,8 @@ jobs:
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             --env HOME=/tmp \
-            --volume "$PWD:/JamePrompt" \
-            --workdir /JamePrompt \
+            --volume "$PWD:/RPrompt" \
+            --workdir /RPrompt \
             docker.io/library/node:24.14.1-bookworm-slim@sha256:b506e7321f176aae77317f99d67a24b272c1f09f1d10f1761f2773447d8da26c \
             sh -eu -c 'cd ci/readme-policy && NPM_CONFIG_IGNORE_SCRIPTS=true npm ci && cd ../.. && ci/readme-policy/node_modules/.bin/remark README.md --frail --rc-path ci/readme-policy/.remarkrc.json'
 
@@ -134,8 +134,8 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm \
-            --volume "$PWD:/JamePrompt:ro" \
-            --workdir /JamePrompt \
+            --volume "$PWD:/RPrompt:ro" \
+            --workdir /RPrompt \
             lycheeverse/lychee:0.24.2@sha256:e2d19e57cf6ab037026f20b8e449a1f30d9d7f81eef4194763aab2eab20bd28d \
             --no-progress --root-dir . README.md
 
@@ -146,14 +146,14 @@ jobs:
         run: cargo test --locked --all-targets
 
       - name: Build native hotkey smoke binary
-        run: cargo build --locked --bin jame-prompt
+        run: cargo build --locked --bin rprompt
 
       - name: Run X11 native hotkey auto-paste smoke
-        run: xvfb-run -a -s "-screen 0 1280x800x24" bash scripts/smoke/native-hotkey-x11.sh target/debug/jame-prompt
+        run: xvfb-run -a -s "-screen 0 1280x800x24" bash scripts/smoke/native-hotkey-x11.sh target/debug/rprompt
 
       - name: Install verified AppImage tools
         run: |
-          TOOL_DIR="$RUNNER_TEMP/jameprompt-appimage-tools"
+          TOOL_DIR="$RUNNER_TEMP/rprompt-appimage-tools"
           scripts/install_appimage_tools.sh "$TOOL_DIR"
           echo "$TOOL_DIR" >> "$GITHUB_PATH"
 
@@ -197,16 +197,16 @@ jobs:
         run: cargo test --locked --all-targets
 
       - name: Build native hotkey smoke binary
-        run: cargo build --locked --bin jame-prompt
+        run: cargo build --locked --bin rprompt
 
       - name: Run Windows native hotkey auto-paste smoke
         shell: pwsh
-        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/debug/jame-prompt.exe
+        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/debug/rprompt.exe
 
       - name: Build Windows release native hotkey binary
         env:
           RUSTFLAGS: -C target-feature=+crt-static
-        run: cargo build --release --locked --target x86_64-pc-windows-msvc --bin jame-prompt
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc --bin rprompt
 
       - name: Validate Windows release runtime dependencies
         shell: pwsh
@@ -214,7 +214,7 @@ jobs:
 
       - name: Run Windows release native hotkey auto-paste smoke
         shell: pwsh
-        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/x86_64-pc-windows-msvc/release/jame-prompt.exe
+        run: ./scripts/smoke/native-hotkey-windows.ps1 -Binary ./target/x86_64-pc-windows-msvc/release/rprompt.exe
 
       - name: Install pinned WiX Toolset
         run: choco install wixtoolset --version 3.14.1.20250415 --no-progress -y
@@ -230,7 +230,7 @@ jobs:
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
-          ./scripts/validate_windows_msi.ps1 -MsiPath "./target/wix/JamePrompt-$version-x64.msi"
+          ./scripts/validate_windows_msi.ps1 -MsiPath "./target/wix/RPrompt-$version-x64.msi"
 
   test_deb:
     runs-on: ubuntu-latest
@@ -345,14 +345,14 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/rpm-cargo
-          key: rpm-cargo-fedora44-43b29f65a41eb9c35e1cd5323e3bdf3b655c2357a9f4f1ff2f9c2798e5045d80-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'packaging/rpm/jame-prompt.spec', 'scripts/build_rpm_fedora.sh') }}
+          key: rpm-cargo-fedora44-43b29f65a41eb9c35e1cd5323e3bdf3b655c2357a9f4f1ff2f9c2798e5045d80-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'packaging/rpm/rprompt.spec', 'scripts/build_rpm_fedora.sh') }}
 
       - name: Build RPM package in pinned Fedora container
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/workspace" \
             -w /workspace \
-            -e JAME_PROMPT_RPM_CARGO_TARGET_DIR=/workspace/target/rpm-cargo \
+            -e R_PROMPT_RPM_CARGO_TARGET_DIR=/workspace/target/rpm-cargo \
             fedora:44@sha256:43b29f65a41eb9c35e1cd5323e3bdf3b655c2357a9f4f1ff2f9c2798e5045d80 \
             bash scripts/build_rpm_fedora.sh
 

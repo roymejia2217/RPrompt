@@ -1,7 +1,7 @@
 {
-  "name": "jame-prompt-development-tools",
+  "name": "rprompt-development-tools",
   "private": true,
-  "description": "Repository development tooling for JamePrompt",
+  "description": "Repository development tooling for RPrompt",
   "scripts": {
     "prepare": "husky",
     "lint:commit": "commitlint --from HEAD~1 --to HEAD --verbose",

@@ -143,7 +143,7 @@ def self_test() -> None:
     url = repository_url("owner/repo", "actions/runs?per_page=1")
     assert url == "https://api.github.com/repos/owner/repo/actions/runs?per_page=1"
 
-    headers = api_headers("JamePrompt-self-test", "token")
+    headers = api_headers("RPrompt-self-test", "token")
     assert headers["Accept"] == "application/vnd.github+json"
     assert headers["X-GitHub-Api-Version"] == API_VERSION
     assert headers["Authorization"] == "Bearer token"
@@ -196,7 +196,7 @@ def self_test() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Self-test the shared JamePrompt GitHub REST transport."
+        description="Self-test the shared RPrompt GitHub REST transport."
     )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()

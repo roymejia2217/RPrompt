@@ -79,11 +79,11 @@ fn prepare_mock_path(log_path: &Path, include_rpmbuild: bool, fail_makepkg: bool
             r#"
 if [[ "$1" == "build" ]]; then
   mkdir -p target/release
-  cat > target/release/jame-prompt <<'EOF'
+  cat > target/release/rprompt <<'EOF'
 #!/usr/bin/env bash
 echo mock binary
 EOF
-  chmod 755 target/release/jame-prompt
+  chmod 755 target/release/rprompt
 fi
 "#,
         ),
@@ -97,7 +97,7 @@ fi
 sizes=(16 22 24 32 48 64 128 256 512)
 for size in "${sizes[@]}"; do
   mkdir -p "assets/icons/hicolor/${size}x${size}/apps"
-  cp assets/icons/app_icon.png "assets/icons/hicolor/${size}x${size}/apps/jame-prompt.png"
+  cp assets/icons/app_icon.png "assets/icons/hicolor/${size}x${size}/apps/rprompt.png"
 done
 "#,
         ),
@@ -127,7 +127,7 @@ touch "$output"
             if fail_makepkg {
                 r#"exit 7"#
             } else {
-                r#"mkdir -p target/makepkg && touch target/makepkg/jame-prompt.pkg.tar.zst"#
+                r#"mkdir -p target/makepkg && touch target/makepkg/rprompt.pkg.tar.zst"#
             },
         ),
     );
@@ -137,7 +137,7 @@ touch "$output"
             &bin_dir.join("rpmbuild"),
             &mock_command(
                 log_path,
-                r#"mkdir -p target/rpmbuild/RPMS/x86_64 && touch target/rpmbuild/RPMS/x86_64/jame-prompt.rpm"#,
+                r#"mkdir -p target/rpmbuild/RPMS/x86_64 && touch target/rpmbuild/RPMS/x86_64/rprompt.rpm"#,
             ),
         );
     }

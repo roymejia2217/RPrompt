@@ -2,9 +2,9 @@
 set -euo pipefail
 
 PACKAGE_PATH="${1:-}"
-EXPECTED_NAME="jame-prompt"
-EXPECTED_BINARY="/usr/bin/jame-prompt"
-EXPECTED_DESKTOP="/usr/share/applications/io.github.roymejia2217.JamePrompt.desktop"
+EXPECTED_NAME="rprompt"
+EXPECTED_BINARY="/usr/bin/rprompt"
+EXPECTED_DESKTOP="/usr/share/applications/io.github.roymejia2217.RPrompt.desktop"
 
 fail() {
     echo "Arch install lifecycle validation failed: $1" >&2

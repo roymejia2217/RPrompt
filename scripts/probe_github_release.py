@@ -78,7 +78,7 @@ def fetch_published_release(
     try:
         response = request_json(
             release_url(api_url, repository, tag),
-            user_agent="JamePrompt-release-probe",
+            user_agent="RPrompt-release-probe",
             token=token,
             accepted_statuses=(200, 404),
         )

@@ -58,12 +58,12 @@ fn arch_package_validator_checks_identity_architecture_and_payload() {
         "pacman -Qp",
         "pacman -Qip",
         "bsdtar -tf",
-        "EXPECTED_NAME=\"jame-prompt\"",
+        "EXPECTED_NAME=\"rprompt\"",
         "pkgver",
         "pkgrel",
         "EXPECTED_VERSION",
         "x86_64",
-        "usr/bin/jame-prompt",
+        "usr/bin/rprompt",
         "Arch package validation passed",
     ] {
         assert!(

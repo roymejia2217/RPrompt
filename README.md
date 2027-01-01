@@ -1,6 +1,6 @@
-# JamePrompt
+# RPrompt
 
-![JamePrompt banner](docs/banner.webp)
+![RPrompt banner](docs/banner.webp)
 
 [![Rust](https://img.shields.io/badge/Rust-2021-b7410e?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-rusqlite-044a64?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
@@ -9,7 +9,7 @@
 Lightweight local prompt manager with SQLite storage, global hotkeys, clipboard
 integration, autostart, and desktop tray support on Linux and Windows.
 
-JamePrompt keeps prompts local, exposes fast desktop workflows for reusable
+RPrompt keeps prompts local, exposes fast desktop workflows for reusable
 text, and supports native packaging for the Linux and Windows distributions
 maintained by this repository.
 
@@ -29,16 +29,16 @@ maintained by this repository.
 
 ## Install
 
-JamePrompt requires Rust 1.88 or newer. Iced is pinned to 0.14.0, so source
+RPrompt requires Rust 1.88 or newer. Iced is pinned to 0.14.0, so source
 builds should use the locked dependency graph.
 
 Clone and build the application:
 
 ```sh
-git clone https://github.com/roymejia2217/JamePrompt.git
-cd JamePrompt
+git clone https://github.com/roymejia2217/RPrompt.git
+cd RPrompt
 cargo build --release --locked
-./target/release/jame-prompt
+./target/release/rprompt
 ```
 
 ### Linux source-build requirements
@@ -66,14 +66,14 @@ requires the xkbcommon X11 runtime: `libxkbcommon-x11-0` on Debian/Ubuntu or
 `libxkbcommon-x11` on Arch and Fedora-family systems.
 
 Prebuilt artifacts are published through
-[GitHub Releases](https://github.com/roymejia2217/JamePrompt/releases).
+[GitHub Releases](https://github.com/roymejia2217/RPrompt/releases).
 
 ## Usage
 
 Launch the desktop application with:
 
 ```sh
-./target/release/jame-prompt [--start-minimized]
+./target/release/rprompt [--start-minimized]
 ```
 
 Typical workflow:
@@ -81,7 +81,7 @@ Typical workflow:
 1. Create a prompt with a unique name, content, and optional hotkey.
 2. Search, filter, sort, favorite, edit, or delete prompts from the main window.
 3. Select a prompt to copy its content to the clipboard.
-4. Close the window to keep JamePrompt running in the system tray.
+4. Close the window to keep RPrompt running in the system tray.
 5. Restore the window from the tray icon or tray menu.
 6. Quit from the tray menu when background operation should stop.
 
@@ -133,10 +133,10 @@ The `settings.json` file stores persistent application preferences.
 | `hotkeys_enabled` | Enables per-prompt global hotkeys. Defaults to `true`. |
 | `autostart_enabled` | Synchronizes desktop autostart. Defaults to `false`. |
 | `theme` | Selects `Dark` or `Light`. Defaults to `Dark`. |
-| `JAME_PROMPT_PERF` | Enables performance sampling and report generation. |
-| `JAME_PROMPT_PERF_REPORT_PATH` | Selects the performance report path. |
-| `JAME_PROMPT_PERF_SLOW_MS` | Sets the slow-operation threshold. Defaults to `25`. |
-| `JAME_PROMPT_UI_SMOKE_DURATION_MS` | Sets the UI smoke soak duration. Defaults to `15000`. |
+| `R_PROMPT_PERF` | Enables performance sampling and report generation. |
+| `R_PROMPT_PERF_REPORT_PATH` | Selects the performance report path. |
+| `R_PROMPT_PERF_SLOW_MS` | Sets the slow-operation threshold. Defaults to `25`. |
+| `R_PROMPT_UI_SMOKE_DURATION_MS` | Sets the UI smoke soak duration. Defaults to `15000`. |
 
 Example:
 
@@ -150,7 +150,7 @@ Example:
 
 ## Architecture
 
-JamePrompt separates application orchestration, domain policy, platform
+RPrompt separates application orchestration, domain policy, platform
 integration, persistence, and UI concerns.
 
 - `src/application/` contains application-level orchestration and stores.
@@ -219,7 +219,7 @@ hotkey, paste simulation, tray, autostart, and desktop integration behavior.
 
 ### Windows
 
-JamePrompt publishes:
+RPrompt publishes:
 
 - an MSI installer for standard installation under Program Files; and
 - a portable ZIP that can be extracted and run without installation.
@@ -234,11 +234,11 @@ Release metadata is governed by Semantic Versioning and the checked-in
 release metadata have passed the repository gates on protected `main`.
 
 Published artifacts are available from
-[GitHub Releases](https://github.com/roymejia2217/JamePrompt/releases).
+[GitHub Releases](https://github.com/roymejia2217/RPrompt/releases).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. JamePrompt
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. RPrompt
 uses Conventional Commits, a machine-validated pull-request schema, required CI
 checks, and explicit reviewed rebase merges.
 
